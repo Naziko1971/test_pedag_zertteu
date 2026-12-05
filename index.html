@@ -1,0 +1,2553 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Педагогикалық зерттеулер және инновациялар — Онлайн тестілеу</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f8fafc 0%, #eef2ff 50%, #e0f2fe 100%);
+            min-height: 100vh;
+            color: #1e293b;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.96);
+            border: 1px solid #e2e8f0;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px -10px rgba(79, 70, 229, 0.12);
+        }
+        .btn-gradient {
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 55%, #0ea5e9 100%);
+            color: #ffffff;
+            transition: all 0.2s ease;
+        }
+        .btn-gradient:hover {
+            filter: brightness(1.06);
+            transform: translateY(-1px);
+            box-shadow: 0 8px 20px -6px rgba(79, 70, 229, 0.45);
+        }
+        .option-tile {
+            border: 2px solid #e2e8f0;
+            border-radius: 14px;
+            transition: all 0.15s ease;
+        }
+        .option-tile:hover {
+            border-color: #38bdf8;
+            background-color: #f0f9ff;
+        }
+        .option-tile.selected {
+            border-color: #4f46e5;
+            background-color: #eef2ff;
+            box-shadow: 0 4px 14px rgba(79, 70, 229, 0.14);
+        }
+        .no-copy {
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-indigo-200 selection:text-indigo-900">
+
+    <!-- ЖОҒАРҒЫ НАВИГАЦИЯ ПАНЕЛІ -->
+    <nav id="mainNavbar" class="hidden sticky top-0 z-40 bg-white/90 backdrop-blur border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl btn-gradient flex items-center justify-center text-white text-lg shadow">
+                    <i class="bi bi-mortarboard-fill"></i>
+                </div>
+                <div>
+                    <div class="font-extrabold text-sm sm:text-base text-slate-900 leading-tight">PedTest Proctoring</div>
+                    <div class="text-[11px] text-slate-500 hidden sm:block">Педагогикалық зерттеулер және инновациялар</div>
+                </div>
+            </div>
+
+            <div id="teacherNavTabs" class="hidden md:flex items-center gap-1 bg-slate-100 p-1 rounded-xl">
+                <button onclick="switchTeacherTab('dashboard')" data-ttab="dashboard" class="teacher-tab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-indigo-700 shadow-sm">
+                    Басқару панелі
+                </button>
+                <button onclick="switchTeacherTab('students')" data-ttab="students" class="teacher-tab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-indigo-700">
+                    Студенттер
+                </button>
+                <button onclick="switchTeacherTab('analytics')" data-ttab="analytics" class="teacher-tab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-indigo-700">
+                    Статистика (5 диаграмма)
+                </button>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <div id="navUserBadge" class="text-right hidden sm:block">
+                    <div id="navUserName" class="text-xs font-bold text-slate-800"></div>
+                    <div id="navUserRole" class="text-[11px] text-indigo-600 font-medium"></div>
+                </div>
+                <button onclick="logoutUser()" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-rose-50 text-rose-600 hover:bg-rose-100 border border-rose-200 transition">
+                    <i class="bi bi-box-arrow-right mr-1"></i>Шығу
+                </button>
+            </div>
+        </div>
+
+        <div id="mobileTeacherTabs" class="hidden md:hidden flex overflow-x-auto gap-2 px-4 py-2 bg-slate-50 border-t border-slate-200">
+            <button onclick="switchTeacherTab('dashboard')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white shrink-0">Панель</button>
+            <button onclick="switchTeacherTab('students')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border shrink-0">Студенттер</button>
+            <button onclick="switchTeacherTab('analytics')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border shrink-0">Диаграммалар</button>
+        </div>
+    </nav>
+
+    <!-- TOAST ХАБАРЛАМАЛАР -->
+    <div id="toastContainer" class="fixed bottom-5 right-5 z-[100] flex flex-col gap-2 max-w-sm"></div>
+
+    <!-- РАСТАУ МОДАЛЫ -->
+    <div id="customConfirmModal" class="hidden fixed inset-0 z-[95] bg-slate-900/60 flex items-center justify-center p-4">
+        <div class="glass-card max-w-md w-full p-6">
+            <h3 id="confirmModalTitle" class="text-lg font-bold text-slate-900 mb-2">Растау</h3>
+            <p id="confirmModalMessage" class="text-sm text-slate-600 mb-6"></p>
+            <div class="flex justify-end gap-3">
+                <button id="confirmCancelBtn" class="px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Болдырмау</button>
+                <button id="confirmOkBtn" class="px-4 py-2 rounded-xl text-sm font-semibold btn-gradient">Растау</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ANTI-CHEATING: ТОЛЫҚ ЭКРАН ҚАБАТЫ -->
+    <div id="fullscreenOverlay" class="hidden fixed inset-0 z-[85] bg-slate-900/95 flex items-center justify-center p-4">
+        <div class="glass-card p-8 max-w-md w-full text-center">
+            <div class="w-16 h-16 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center text-3xl mx-auto mb-4">
+                <i class="bi bi-arrows-fullscreen"></i>
+            </div>
+            <h3 class="text-xl font-bold text-slate-800 mb-2">Толық экран режимі қажет</h3>
+            <p class="text-sm text-slate-600 mb-6">
+                Академиялық адалдық ережесіне сәйкес тестілеу толық экран режимінде орындалуы тиіс. Толық экраннан шығу ереже бұзушылық ретінде тіркеледі.
+            </p>
+            <button onclick="enterFullscreenMode()" class="w-full py-3 rounded-xl btn-gradient font-semibold">
+                Толық экранға өту және жалғастыру
+            </button>
+        </div>
+    </div>
+
+    <!-- ANTI-CHEATING: КАМЕРА БАҚЫЛАУЫ ҚАБАТЫ -->
+    <div id="cameraRequiredOverlay" class="hidden fixed inset-0 z-[86] bg-slate-900/95 flex items-center justify-center p-4">
+        <div class="glass-card p-8 max-w-md w-full text-center">
+            <div class="w-16 h-16 rounded-2xl bg-sky-100 text-sky-600 flex items-center justify-center text-3xl mx-auto mb-4">
+                <i class="bi bi-camera-video-fill"></i>
+            </div>
+            <h3 class="text-xl font-bold text-slate-800 mb-2">Веб-камераны қосу қажет</h3>
+            <p class="text-sm text-slate-600 mb-6">
+                Тест барысында прокторинг жүйесі жұмыс істеуі үшін камераға рұқсат беріңіз. Камера өшірілсе немесе қолжетімсіз болса, ол ереже бұзушылық ретінде тіркеледі.
+            </p>
+            <button onclick="ensureCameraProctoring(true)" class="w-full py-3 rounded-xl btn-gradient font-semibold">
+                Камераны қосу және тестке оралу
+            </button>
+        </div>
+    </div>
+
+    <!-- ANTI-CHEATING: 1-БҰЗУШЫЛЫҚ ЕСКЕРТУІ -->
+    <div id="antiCheatWarningModal" class="hidden fixed inset-0 z-[90] bg-rose-950/80 flex items-center justify-center p-4">
+        <div class="bg-white border-2 border-rose-500 rounded-2xl max-w-md w-full p-6 shadow-2xl text-center">
+            <div class="w-14 h-14 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center text-3xl mx-auto mb-3">
+                <i class="bi bi-exclamation-triangle-fill"></i>
+            </div>
+            <h3 class="text-lg font-extrabold text-rose-700 mb-2">АКАДЕМИЯЛЫҚ АДАЛДЫҚ ЕСКЕРТУІ (1 / 2)</h3>
+            <p id="antiCheatWarningText" class="text-sm font-medium text-slate-700 mb-3"></p>
+            <p class="text-xs bg-rose-50 text-rose-800 p-3 rounded-xl border border-rose-200 mb-5">
+                Назар аударыңыз! Егер ереже бұзушылық <strong>екінші рет</strong> қайталанса, тест <strong>автоматты түрде тоқтатылады</strong>, жиналған нәтиже есептеледі және себебі оқытушы есебінде тіркеледі.
+            </p>
+            <button onclick="dismissWarningAndResume()" class="w-full py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-semibold text-sm">
+                Түсіндім, тестке оралу
+            </button>
+        </div>
+    </div>
+
+    <!-- ==================== 1. АВТОРИЗАЦИЯ БЕТІ ==================== -->
+    <section id="loginView" class="min-h-screen flex items-center justify-center p-4">
+        <div class="glass-card max-w-md w-full p-7 sm:p-9">
+            <div class="text-center mb-6">
+                <div class="w-16 h-16 rounded-2xl btn-gradient text-white flex items-center justify-center text-3xl mx-auto mb-4 shadow-lg">
+                    <i class="bi bi-shield-lock-fill"></i>
+                </div>
+                <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900">Онлайн тестілеу жүйесі</h1>
+                <p class="text-xs sm:text-sm text-indigo-600 font-semibold mt-1">«Педагогикалық зерттеулер және инновациялар»</p>
+                <p class="text-xs text-slate-500 mt-0.5">9–15 дәрістер бойынша тест тапсырмалары</p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2 bg-slate-100 p-1 rounded-xl mb-5">
+                <button type="button" id="roleTabStudent" onclick="switchLoginRole('student')"
+                        class="py-2 rounded-lg text-xs font-bold bg-white text-indigo-700 shadow-sm transition">
+                    <i class="bi bi-person-fill mr-1"></i>Студент
+                </button>
+                <button type="button" id="roleTabTeacher" onclick="switchLoginRole('teacher')"
+                        class="py-2 rounded-lg text-xs font-bold text-slate-600 hover:text-indigo-700 transition">
+                    <i class="bi bi-person-workspace mr-1"></i>Оқытушы
+                </button>
+            </div>
+
+            <!-- Студент: Фамилия Имя + Курс + Группа -->
+            <form id="studentLoginForm" onsubmit="handleStudentLoginSubmit(event)" class="space-y-3.5">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Тегі мен аты (Фамилия Имя)</label>
+                    <input id="stLoginFullName" type="text" required placeholder="Мысалы: Нұрланов Әлихан"
+                           class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none text-sm">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Курс</label>
+                        <select id="stLoginCourse" required
+                                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none text-sm bg-white">
+                            <option value="1">1-курс</option>
+                            <option value="2">2-курс</option>
+                            <option value="3" selected>3-курс</option>
+                            <option value="4">4-курс</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Группа / Тобы</label>
+                        <input id="stLoginGroup" type="text" required placeholder="Мысалы: ПП-21-1"
+                               class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none text-sm">
+                    </div>
+                </div>
+                <button type="submit" class="w-full py-3 rounded-xl btn-gradient font-bold text-sm shadow-md mt-2">
+                    <i class="bi bi-box-arrow-in-right mr-1.5"></i>Студент ретінде кіру
+                </button>
+            </form>
+
+            <!-- Оқытушы авторизациясы -->
+            <form id="teacherLoginForm" onsubmit="handleLoginSubmit(event)" class="hidden space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Логин</label>
+                    <input id="loginUsername" type="text" required placeholder="Логинді енгізіңіз"
+                           class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Құпиясөз</label>
+                    <input id="loginPassword" type="password" required placeholder="••••••••"
+                           class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none text-sm">
+                </div>
+                <button type="submit" class="w-full py-3 rounded-xl btn-gradient font-bold text-sm shadow-md">
+                    <i class="bi bi-box-arrow-in-right mr-1.5"></i>Оқытушы ретінде кіру
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- ==================== 2. СТУДЕНТ ЖЕКЕ КАБИНЕТІ ==================== -->
+    <section id="studentDashboardView" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 space-y-6">
+        <div class="glass-card p-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+            <div>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-indigo-100 text-indigo-700 mb-2">
+                    <i class="bi bi-person-badge"></i>Студенттің жеке кабинеті
+                </span>
+                <h2 id="stFullName" class="text-2xl font-extrabold text-slate-900"></h2>
+                <div class="flex flex-wrap gap-x-5 gap-y-1 text-sm text-slate-600 mt-1.5">
+                    <span><i class="bi bi-mortarboard text-purple-600 mr-1"></i>Курс: <strong id="stCourseNum" class="text-slate-800"></strong></span>
+                    <span><i class="bi bi-people-fill text-sky-600 mr-1"></i>Группа / Тобы: <strong id="stGroupName" class="text-slate-800"></strong></span>
+                    <span><i class="bi bi-book-half text-indigo-600 mr-1"></i>Пән: <strong class="text-slate-800">Педагогикалық зерттеулер және инновациялар</strong></span>
+                </div>
+            </div>
+            <div class="bg-gradient-to-br from-indigo-50 to-sky-50 border border-indigo-100 rounded-2xl p-4 text-center min-w-[160px]">
+                <div class="text-xs text-slate-500 font-medium">Тапсырылған тесттер</div>
+                <div id="stAttemptsCount" class="text-3xl font-extrabold text-indigo-700 mt-0.5">0</div>
+            </div>
+        </div>
+
+        <div class="bg-amber-50 border border-amber-300 rounded-2xl p-5 shadow-sm">
+            <h3 class="text-base font-bold text-amber-900 flex items-center gap-2 mb-2">
+                <i class="bi bi-shield-exclamation text-amber-600 text-xl"></i>
+                Академиялық адалдықты бақылау ережелері (Anti-Cheating)
+            </h3>
+            <ul class="text-xs sm:text-sm text-amber-900 space-y-1 list-disc list-inside">
+                <li>Тест <strong>Толық экран (Fullscreen)</strong> және <strong>Веб-камера прокторингі</strong> режимінде өтеді. Камераны өшіруге тыйым салынады.</li>
+                <li>Тест кезінде <strong>басқа браузер қойындысына (Tab) ауысуға</strong> немесе терезе фокусын жоғалтуға тыйым салынады.</li>
+                <li><code class="bg-amber-100 px-1.5 py-0.5 rounded">Ctrl+C</code>, <code class="bg-amber-100 px-1.5 py-0.5 rounded">Ctrl+V</code>, <code class="bg-amber-100 px-1.5 py-0.5 rounded">Ctrl+X</code>, мәтінді ерекшелеу және оң жақ батырма бұғатталған.</li>
+                <li><strong>1-ші ескертуден</strong> кейін <strong>2-ші бұзушылық</strong> тіркелсе, тест <strong>дереу тоқтатылады</strong> және нәтиже есептеледі.</li>
+            </ul>
+        </div>
+
+        <div>
+            <h3 class="text-lg font-bold text-slate-900 mb-3 flex items-center gap-2">
+                <i class="bi bi-journal-check text-indigo-600"></i>Қолжетімді тест тапсырмалары
+            </h3>
+            <div id="studentTestsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+        </div>
+
+        <div class="glass-card p-6">
+            <h3 class="text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
+                <i class="bi bi-clock-history text-sky-600"></i>Менің тест нәтижелерім
+            </h3>
+            <div class="overflow-x-auto">
+                <table class="w-full text-sm text-left">
+                    <thead class="bg-slate-100 text-slate-700 text-xs uppercase">
+                        <tr>
+                            <th class="px-4 py-3 rounded-tl-xl">Тест атауы</th>
+                            <th class="px-4 py-3">Күні</th>
+                            <th class="px-4 py-3">Уақыты</th>
+                            <th class="px-4 py-3">Нәтиже</th>
+                            <th class="px-4 py-3">Баға</th>
+                            <th class="px-4 py-3">Мәртебе</th>
+                            <th class="px-4 py-3 rounded-tr-xl text-right">Әрекет</th>
+                        </tr>
+                    </thead>
+                    <tbody id="studentHistoryBody" class="divide-y divide-slate-100"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. ТЕСТ ТАПСЫРУ БЕТІ ==================== -->
+    <section id="examView" class="hidden no-copy max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 space-y-5">
+        <div class="glass-card p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+            <div>
+                <div id="examSubjectLabel" class="text-xs font-bold text-indigo-600 uppercase"></div>
+                <h2 id="examTitleLabel" class="text-base sm:text-lg font-extrabold text-slate-900"></h2>
+            </div>
+
+            <div class="flex-1 max-w-md w-full">
+                <div class="flex justify-between text-xs font-semibold text-slate-600 mb-1">
+                    <span>Орындалу барысы</span>
+                    <span><span id="examAnsweredCount">0</span> / <span id="examTotalCount">0</span> сұрақ</span>
+                </div>
+                <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+                    <div id="examProgressBar" class="h-full btn-gradient transition-all duration-300" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <div class="flex items-center justify-between lg:justify-end gap-3">
+                <div class="px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs font-bold">
+                    Ескерту: <span id="examWarningsBadge">0</span> / 2
+                </div>
+                <div class="px-4 py-2 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 font-extrabold text-lg flex items-center gap-2">
+                    <i class="bi bi-alarm-fill"></i>
+                    <span id="examTimerDisplay">00:00</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-8 glass-card p-6 sm:p-8 flex flex-col justify-between min-h-[420px]">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <span id="examQuestionBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-100 text-indigo-700"></span>
+                        <span id="examLectureBadge" class="px-3 py-1 rounded-full text-xs font-semibold bg-sky-100 text-sky-700"></span>
+                    </div>
+                    <h3 id="examQuestionText" class="text-lg sm:text-xl font-bold text-slate-900 leading-relaxed mb-6"></h3>
+                    <div id="examOptionsContainer" class="space-y-3"></div>
+                </div>
+
+                <div class="flex items-center justify-between pt-6 mt-8 border-t border-slate-200">
+                    <button id="prevQuestionBtn" onclick="navigateQuestion(-1)"
+                            class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 disabled:opacity-40">
+                        <i class="bi bi-arrow-left mr-1.5"></i>Алдыңғы
+                    </button>
+                    <button id="nextQuestionBtn" onclick="navigateQuestion(1)"
+                            class="px-5 py-2.5 rounded-xl text-sm font-semibold btn-gradient disabled:opacity-40">
+                        Келесі<i class="bi bi-arrow-right ml-1.5"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="lg:col-span-4 glass-card p-6 flex flex-col justify-between">
+                <div>
+                    <div class="mb-4 p-3 rounded-2xl bg-slate-900 text-white border border-slate-700">
+                        <div class="flex items-center justify-between text-[11px] mb-2">
+                            <span class="inline-flex items-center gap-1.5 font-bold text-emerald-400">
+                                <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
+                                КАМЕРА БАҚЫЛАУДА
+                            </span>
+                            <span id="cameraSnapshotCounter" class="text-slate-400">0 кадр</span>
+                        </div>
+                        <div class="relative rounded-xl overflow-hidden bg-black aspect-video flex items-center justify-center">
+                            <video id="proctorVideoPreview" autoplay playsinline muted class="w-full h-full object-cover"></video>
+                            <div id="proctorCameraFallback" class="hidden text-center p-2 text-xs text-red-300">
+                                <i class="bi bi-camera-video-off text-xl block mb-1"></i>
+                                Камера сигналы жоқ
+                            </div>
+                        </div>
+                    </div>
+
+                    <h4 class="text-sm font-bold text-slate-800 mb-3">Сұрақтар навигациясы</h4>
+                    <div id="examQuestionNavGrid" class="grid grid-cols-5 gap-2 mb-6"></div>
+                </div>
+
+                <button onclick="confirmManualFinishExam()"
+                        class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow transition">
+                    <i class="bi bi-check2-circle mr-1.5"></i>Тестті аяқтау және тапсыру
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. НӘТИЖЕ ЖӘНЕ ТАЛДАУ БЕТІ ==================== -->
+    <section id="resultDetailView" class="hidden max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-7 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+            <button id="resultBackBtn" onclick="goBackFromResult()"
+                    class="px-4 py-2 rounded-xl text-sm font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-50">
+                <i class="bi bi-arrow-left mr-1.5"></i>Артқа қайту
+            </button>
+            <button id="exportSinglePdfBtn" onclick="exportAttemptPDF(currentViewingAttemptId)"
+                    class="px-4 py-2 rounded-xl text-sm font-semibold bg-rose-600 hover:bg-rose-700 text-white shadow">
+                <i class="bi bi-file-earmark-pdf-fill mr-1.5"></i>Жеке есепті PDF жүктеу
+            </button>
+        </div>
+
+        <div class="glass-card p-6 sm:p-8">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 pb-6 border-b border-slate-200">
+                <div>
+                    <span id="detTestBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-100 text-indigo-700"></span>
+                    <h2 id="detStudentName" class="text-2xl font-extrabold text-slate-900 mt-2"></h2>
+                    <p id="detMetaInfo" class="text-xs sm:text-sm text-slate-600 mt-1"></p>
+                </div>
+                <div class="text-left md:text-right">
+                    <div id="detScorePercent" class="text-4xl font-extrabold text-indigo-700"></div>
+                    <div id="detGradeBadge" class="inline-block mt-1 px-3 py-1 rounded-full text-xs font-bold bg-sky-100 text-sky-800"></div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 my-6">
+                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-center">
+                    <div class="text-xs text-slate-500">Жалпы сұрақ</div>
+                    <div id="detTotalQ" class="text-2xl font-extrabold text-slate-800 mt-1"></div>
+                </div>
+                <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-center">
+                    <div class="text-xs text-emerald-700 font-semibold">Дұрыс жауап</div>
+                    <div id="detCorrectQ" class="text-2xl font-extrabold text-emerald-700 mt-1"></div>
+                </div>
+                <div class="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-center">
+                    <div class="text-xs text-rose-700 font-semibold">Қате жауап</div>
+                    <div id="detIncorrectQ" class="text-2xl font-extrabold text-rose-700 mt-1"></div>
+                </div>
+                <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-center">
+                    <div class="text-xs text-amber-700 font-semibold">Жауапсыз</div>
+                    <div id="detUnansweredQ" class="text-2xl font-extrabold text-amber-700 mt-1"></div>
+                </div>
+            </div>
+
+            <div id="detViolationsBox" class="hidden mb-6 p-4 rounded-2xl bg-rose-50 border-2 border-rose-300">
+                <h4 class="text-sm font-extrabold text-rose-800 flex items-center gap-2 mb-2">
+                    <i class="bi bi-shield-x-fill"></i>Академиялық адалдық ережесін бұзу журналы
+                </h4>
+                <p id="detTerminationReason" class="text-xs sm:text-sm font-bold text-rose-900 mb-3"></p>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-xs text-left bg-white rounded-xl overflow-hidden">
+                        <thead class="bg-rose-600 text-white">
+                            <tr>
+                                <th class="px-3 py-2">Уақыты</th>
+                                <th class="px-3 py-2">Бұзушылық түрі</th>
+                                <th class="px-3 py-2">Сипаттамасы</th>
+                                <th class="px-3 py-2">Шара</th>
+                            </tr>
+                        </thead>
+                        <tbody id="detViolationsBody" class="divide-y divide-rose-100"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="detSnapshotsBox" class="hidden mb-6 p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                <h4 class="text-sm font-extrabold text-slate-800 flex items-center gap-2 mb-3">
+                    <i class="bi bi-camera-reels text-indigo-600"></i>Камера бақылауынан түсірілген суреттер
+                </h4>
+                <div id="detSnapshotsGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3"></div>
+            </div>
+
+            <div id="detAnswersSection">
+                <h4 class="text-base font-bold text-slate-900 mb-3 flex items-center gap-2">
+                    <i class="bi bi-list-check text-indigo-600"></i>Әр сұраққа берілген жауаптар талдауы
+                </h4>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-xs sm:text-sm text-left border border-slate-200 rounded-xl overflow-hidden">
+                        <thead class="bg-slate-800 text-white">
+                            <tr>
+                                <th class="px-3 py-3 w-12">№</th>
+                                <th class="px-3 py-3">Сұрақ</th>
+                                <th class="px-3 py-3">Студенттің жауабы</th>
+                                <th class="px-3 py-3">Дұрыс жауап</th>
+                                <th class="px-3 py-3 w-24">Уақыты</th>
+                                <th class="px-3 py-3 w-32">Нәтиже</th>
+                            </tr>
+                        </thead>
+                        <tbody id="detAnswersBody" class="divide-y divide-slate-200"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. ОҚЫТУШЫ ПАНЕЛІ ==================== -->
+    <section id="teacherView" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 space-y-6">
+        <div id="teacherTab-dashboard" class="teacher-tab-panel space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                    <h2 class="text-2xl font-extrabold text-slate-900">Оқытушының басқару панелі</h2>
+                    <p class="text-xs sm:text-sm text-slate-500">«Педагогикалық зерттеулер және инновациялар» — 9–15 дәрістер</p>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="exportResultsExcel()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-600 hover:bg-emerald-700 text-white shadow">
+                        <i class="bi bi-file-earmark-excel-fill mr-1"></i>Excel (XLSX)
+                    </button>
+                    <button onclick="exportResultsCSV()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-sky-600 hover:bg-sky-700 text-white shadow">
+                        <i class="bi bi-filetype-csv mr-1"></i>CSV
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="glass-card p-5 border-l-4 border-indigo-600">
+                    <div class="text-xs font-semibold text-slate-500">Тіркелген студенттер</div>
+                    <div id="kpiStudentsCount" class="text-3xl font-extrabold text-slate-900 mt-1">0</div>
+                </div>
+                <div class="glass-card p-5 border-l-4 border-sky-500">
+                    <div class="text-xs font-semibold text-slate-500">Сұрақтар банкі</div>
+                    <div id="kpiQuestionsCount" class="text-3xl font-extrabold text-slate-900 mt-1">0</div>
+                </div>
+                <div class="glass-card p-5 border-l-4 border-emerald-500">
+                    <div class="text-xs font-semibold text-slate-500">Тапсырылған тесттер</div>
+                    <div id="kpiAttemptsCount" class="text-3xl font-extrabold text-slate-900 mt-1">0</div>
+                </div>
+                <div class="glass-card p-5 border-l-4 border-purple-600">
+                    <div class="text-xs font-semibold text-slate-500">Орташа ұпай</div>
+                    <div id="kpiAvgScore" class="text-3xl font-extrabold text-indigo-700 mt-1">0%</div>
+                </div>
+            </div>
+
+            <!-- ПОЧТАҒА АВТОМАТТЫ ЖІБЕРУ БАПТАУЛАРЫ -->
+            <div class="glass-card p-5 border border-indigo-200 bg-indigo-50/40">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                        <h3 class="text-sm font-extrabold text-indigo-950 flex items-center gap-2">
+                            <i class="bi bi-envelope-check-fill text-indigo-600 text-lg"></i>
+                            Нәтижелерді тікелей сіздің поштаңызға (Email) жіберу
+                        </h3>
+                        <p class="text-xs text-slate-600 mt-0.5">
+                            Поштаңызды көрсетіңіз — әр студент тестті аяқтаған бойда толық нәтижесі автоматты түрде сіздің поштаңызға хат болып келеді.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <input id="teacherEmailInput" type="email" placeholder="example@gmail.com"
+                               class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm w-60 outline-none focus:border-indigo-500">
+                        <button type="button" onclick="saveTeacherEmailSetting()"
+                                class="px-4 py-2 rounded-xl btn-gradient text-xs sm:text-sm font-bold shadow">
+                            <i class="bi bi-save2 mr-1"></i>Сақтау
+                        </button>
+                        <button type="button" onclick="sendTestEmailCheck()"
+                                class="px-3.5 py-2 rounded-xl bg-white border border-indigo-300 text-indigo-700 hover:bg-indigo-50 text-xs sm:text-sm font-semibold">
+                            Тест хат жіберу
+                        </button>
+                    </div>
+                </div>
+                <div id="emailActivationHint" class="hidden mt-3 text-xs text-amber-900 bg-amber-100/80 border border-amber-300 rounded-xl px-3.5 py-2">
+                    <i class="bi bi-info-circle-fill mr-1"></i>
+                    Алғаш рет поштаңызға <strong>FormSubmit</strong> жүйесінен растау хаты келеді — хаттағы <strong>Activate Form</strong> батырмасын 1 рет бассаңыз, барлық студенттердің нәтижелері тікелей поштаңызға түсіп тұрады.
+                </div>
+            </div>
+
+            <div class="glass-card p-6">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                    <h3 class="text-lg font-bold text-slate-900">Студенттердің тест нәтижелері</h3>
+                    <input id="resultSearchInput" oninput="renderTeacherDashboard()" type="text" placeholder="Студент немесе топ бойынша іздеу..."
+                           class="px-3.5 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm w-full sm:w-64 outline-none focus:border-indigo-500">
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-xs sm:text-sm text-left">
+                        <thead class="bg-slate-100 text-slate-700 uppercase">
+                            <tr>
+                                <th class="px-3 py-3">Студенттің аты-жөні</th>
+                                <th class="px-3 py-3">Тобы</th>
+                                <th class="px-3 py-3">Күні / Уақыты</th>
+                                <th class="px-3 py-3">Дұрыс / Қате / Жауапсыз</th>
+                                <th class="px-3 py-3">Ұпай</th>
+                                <th class="px-3 py-3">Баға</th>
+                                <th class="px-3 py-3">Мәртебе</th>
+                                <th class="px-3 py-3 text-right">Талдау</th>
+                            </tr>
+                        </thead>
+                        <tbody id="teacherAttemptsBody" class="divide-y divide-slate-100"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div id="teacherTab-tests" class="teacher-tab-panel hidden space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <div class="lg:col-span-5 glass-card p-6">
+                    <h3 class="text-lg font-bold text-slate-900 mb-4">Жаңа тест құру</h3>
+                    <form onsubmit="handleCreateTest(event)" class="space-y-3">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Пән атауы</label>
+                            <input id="newTestSubject" type="text" required value="Педагогикалық зерттеулер және инновациялар"
+                                   class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Тест атауы</label>
+                            <input id="newTestTitle" type="text" required placeholder="9–15 дәрістер бойынша тест"
+                                   class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm">
+                        </div>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Сұрақтар саны</label>
+                                <input id="newTestQCount" type="number" min="1" max="40" required value="15"
+                                       class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Уақыты (мин)</label>
+                                <input id="newTestDuration" type="number" min="1" max="180" required value="20"
+                                       class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm">
+                            </div>
+                        </div>
+                        <button type="submit" class="w-full py-2.5 rounded-xl btn-gradient font-semibold text-sm">
+                            <i class="bi bi-plus-circle mr-1"></i>Тестті құру
+                        </button>
+                    </form>
+                </div>
+
+                <div class="lg:col-span-7 glass-card p-6">
+                    <h3 class="text-lg font-bold text-slate-900 mb-4">Тесттер тізімі</h3>
+                    <div id="teacherTestsList" class="space-y-3"></div>
+                </div>
+            </div>
+
+            <div class="glass-card p-6">
+                <div class="mb-4">
+                    <h3 id="qManagerTitle" class="text-lg font-bold text-slate-900">Сұрақтар банкі</h3>
+                    <p id="qManagerSubtitle" class="text-xs text-slate-500"></p>
+                </div>
+
+                <form onsubmit="handleAddQuestion(event)" class="bg-slate-50 border border-slate-200 rounded-2xl p-4 mb-6 space-y-3">
+                    <div class="text-xs font-bold text-indigo-700 uppercase">Жаңа сұрақ қосу (5 жауап нұсқасы)</div>
+                    <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Дәріс (9–15)</label>
+                            <input id="qLectureInput" type="number" min="1" max="30" value="10" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                        </div>
+                        <div class="sm:col-span-3">
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Сұрақ мәтіні</label>
+                            <input id="qTextInput" type="text" required placeholder="Сұрақ мәтінін жазыңыз..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-5 gap-2">
+                        <input id="qOpt0" type="text" required placeholder="A нұсқасы" class="px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white">
+                        <input id="qOpt1" type="text" required placeholder="B нұсқасы" class="px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white">
+                        <input id="qOpt2" type="text" required placeholder="C нұсқасы" class="px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white">
+                        <input id="qOpt3" type="text" required placeholder="D нұсқасы" class="px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white">
+                        <input id="qOpt4" type="text" required placeholder="E нұсқасы" class="px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white">
+                    </div>
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex items-center gap-2">
+                            <label class="text-xs font-semibold text-slate-700">Дұрыс жауап:</label>
+                            <select id="qCorrectSelect" class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-bold bg-white">
+                                <option value="0">A нұсқасы</option>
+                                <option value="1">B нұсқасы</option>
+                                <option value="2">C нұсқасы</option>
+                                <option value="3">D нұсқасы</option>
+                                <option value="4">E нұсқасы</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="px-4 py-2 rounded-xl btn-gradient text-xs font-semibold">Сұрақты сақтау</button>
+                    </div>
+                </form>
+
+                <div id="questionBankList" class="space-y-2.5 max-h-[520px] overflow-y-auto pr-1"></div>
+            </div>
+        </div>
+
+        <div id="teacherTab-students" class="teacher-tab-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-4 glass-card p-6">
+                <h3 class="text-lg font-bold text-slate-900 mb-4">Жаңа студентті тіркеу</h3>
+                <form onsubmit="handleRegisterStudent(event)" class="space-y-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Студенттің аты-жөні</label>
+                        <input id="regStFullName" type="text" required placeholder="Сәтбаева Әсел" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Курсы</label>
+                        <input id="regStCourse" type="text" required value="3" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Тобы</label>
+                        <input id="regStGroup" type="text" required placeholder="ПП-22-1" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm">
+                    </div>
+                    <button type="submit" class="w-full py-2.5 rounded-xl btn-gradient font-semibold text-sm">
+                        <i class="bi bi-person-plus-fill mr-1"></i>Студентті қосу
+                    </button>
+                </form>
+            </div>
+
+            <div class="lg:col-span-8 glass-card p-6">
+                <h3 class="text-lg font-bold text-slate-900 mb-4">Тіркелген студенттер тізімі</h3>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-xs sm:text-sm text-left">
+                        <thead class="bg-slate-100 text-slate-700 uppercase">
+                            <tr>
+                                <th class="px-4 py-3">Аты-жөні</th>
+                                <th class="px-4 py-3">Курс / Тобы</th>
+                                <th class="px-4 py-3">Мәртебесі</th>
+                                <th class="px-4 py-3 text-right">Өшіру</th>
+                            </tr>
+                        </thead>
+                        <tbody id="teacherStudentsBody" class="divide-y divide-slate-100"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div id="teacherTab-analytics" class="teacher-tab-panel hidden space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                    <h3 class="text-xl font-extrabold text-slate-900">Статистикалық талдау және диаграммалар</h3>
+                    <p class="text-xs text-slate-500">Нәтижелер өзгерген сайын барлық 5 диаграмма автоматты жаңарады</p>
+                </div>
+                <button onclick="exportResultsExcel()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-emerald-600 text-white">Excel есебін жүктеу</button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <div class="lg:col-span-8 glass-card p-5">
+                    <h4 class="text-sm font-bold text-slate-800 mb-3">1. Әр студенттің жинаған ұпайын салыстыру (%)</h4>
+                    <canvas id="chartBarStudents" height="135"></canvas>
+                </div>
+                <div class="lg:col-span-4 glass-card p-5">
+                    <h4 class="text-sm font-bold text-slate-800 mb-3">2. Дұрыс және қате жауаптар үлесі</h4>
+                    <canvas id="chartPieAnswers" height="210"></canvas>
+                </div>
+                <div class="lg:col-span-6 glass-card p-5">
+                    <h4 class="text-sm font-bold text-slate-800 mb-3">3. Топтар бойынша орташа нәтиже (%)</h4>
+                    <canvas id="chartBarGroups" height="165"></canvas>
+                </div>
+                <div class="lg:col-span-6 glass-card p-5">
+                    <h4 class="text-sm font-bold text-slate-800 mb-3">4. Үлгерім деңгейі (Жоғары / Орташа / Төмен %)</h4>
+                    <canvas id="chartDoughnutPerf" height="165"></canvas>
+                </div>
+                <div class="lg:col-span-12 glass-card p-6">
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                        <div class="md:col-span-5">
+                            <h4 class="text-sm font-bold text-slate-800 mb-2">5. Жеке студенттің нәтиже диаграммасы</h4>
+                            <p class="text-xs text-slate-500 mb-3">Нақты студенттің дұрыс, қате және жауапсыз жауаптарының арақатынасы:</p>
+                            <select id="individualChartSelect" onchange="renderIndividualStudentChart()"
+                                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold bg-white"></select>
+                        </div>
+                        <div class="md:col-span-7 flex justify-center">
+                            <div class="w-64 h-64">
+                                <canvas id="chartIndividualStudent"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        const LECTURE_QUESTIONS_40 = [
+            { id: 1, lecture: 9, text: "Action Research тұжырымдамасын алғаш рет кім ұсынып, «Зерттеусіз әрекет жоқ, әрекетсіз зерттеу жоқ» деп атап өтті?", options: ["Джон Эллиот", "Курт Левин", "Элейн Уилсон", "Джин Макнифф", "Пит Дадли"], correct: 1 },
+            { id: 2, lecture: 14, text: "Э. Роджерстің инновациялар диффузиясы теориясына сәйкес ұжымда инновацияның таралуын қалай жеделдетуге болады?", options: ["Негізгі күш-жігерді «артта қалушыларға» шоғырландыру, себебі олардың қарсылығы үдерісті бәрінен де қатты тежейді", "Алдымен ұжымның көпшілігінің қолдауына қол жеткізу, содан кейін жаңашылдарды тарту", "Ерте ізбасарларға пікір көшбасшылары ретінде сүйену", "Ешкім шет қалмауы үшін инновацияны бірден бүкіл ұжымға енгізу", "Нәтижелерді енгізу толық аяқталғаннан кейін ғана ұсыну"], correct: 2 },
+            { id: 3, lecture: 9, text: "Action Research-тегі «сыншыл дос» кім?", options: ["Педагогті бақылап, оның жұмысына баға қоятын сыртқы тексеруші", "«Оқушы дауысы» әдісі аясында сабақ туралы пікір білдіретін сынып оқушысы", "Зерттеу циклдерінің жоспары мен мерзімін бекітетін әкімшілік өкілі", "Дайын дипломдық жұмыстың кемшіліктерін анықтайтын қорғаудағы оппонент", "Педагогке «соқыр аймақтарды» көруге және тәжірибені объективті бағалауға көмектесетін әріптес-серіктес"], correct: 4 },
+            { id: 4, lecture: 9, text: "Action Research-тің қай түрі сарапшыларды, ата-аналарды, менторларды және сыртқы ұйымдарды тартуды көздейді?", options: ["Жеке", "Бірлескен", "Кеңейтілген", "Зертханалық", "Автономды"], correct: 2 },
+            { id: 5, lecture: 10, text: "Мұғалімнің кәсіби рефлексиясының ерекше түрі ретінде педагогикалық рефлексияға не тән?", options: ["Өз пәнін оқыту әдістемесі бойынша ғылыми әдебиеттерді талдау", "Әріптестердің сабақтарын оларды жетілдіру бойынша ұсынымдар әзірлей отырып талдау", "Өз іс-әрекетін туындаған қиындықтардың себептерін анықтай отырып талдау", "Сабақтың тексеру комиссиясының талаптарына сәйкестігін талдау", "Өзінің жеке қасиеттерін кәсіби іс-әрекетпен байланыстырмай талдау"], correct: 2 },
+            { id: 6, lecture: 9, text: "Мәселені тарылту және зерттеу сұрағын тұжырымдау үшін қандай модель қолданылады?", options: ["Р. Пуэнтедураның төрт деңгейлі SAMR моделі", "С. Браунхиллдің конус тәрізді моделі", "Дж. Коттердің сегіз кезеңді өзгерістер моделі", "Г. Холл мен Ш. Хордтың CBAM тұжырымдамалық моделі", "П. Мишра мен М. Кёлердің TPACK интегративтік шеңбері"], correct: 1 },
+            { id: 7, lecture: 9, text: "Action Research-тің спиральды циклі қандай кезеңдерден тұрады?", options: ["«Еріту» – өзгерту – «қатыру»", "Мәселе – прототип – апробация – масштабтау", "Болжам – эксперимент – есеп – қорғау", "Диагностика – дайындық – бекіту", "Жоспарлау – әрекет – бақылау – рефлексия"], correct: 4 },
+            { id: 8, lecture: 11, text: "Lesson Study-ді Жапониядан тыс жерлерде танымал еткен қай кітап?", options: ["Дж. Стиглер мен Дж. Хибертің «The Teaching Gap» (1999)", "Э. Уилсонның «School-Based Research» (2009)", "Дж. Коттердің «Leading Change» (1996)", "Д. Шённың «The Reflective Practitioner» (1983)", "Э. Роджерстің «Diffusion of Innovations» (2003)"], correct: 0 },
+            { id: 9, lecture: 11, text: "Lesson Study-дің басты мақсаты неде?", options: ["Мұғалімнің кәсіби шеберлігін бағалап, оған әдістемелік ұсынымдар беру", "Әдістемелік бірлестік алдында есеп беру үшін көрсетілім ашық сабағын дайындау", "Сабақтың құрылымы мен сыныптағы тәртіпке қойылатын талаптарға сәйкестігін тексеру", "Оқушылардың қалай оқитынын түсіну және оқыту сапасын арттыру үшін нені өзгерту керектігін анықтау", "Мұғалімді аттестаттауға және біліктілік санатын арттыруға дайындау"], correct: 3 },
+            { id: 10, lecture: 11, text: "Үш фокус оқушыны (case pupils) бақылауға негізделген Lesson Study моделін кім әзірледі?", options: ["Тошия Чичибу", "Пит Дадли", "Ференц Мартон", "Кэтрин Льюис", "Джеймс Стиглер"], correct: 1 },
+            { id: 11, lecture: 11, text: "Неліктен Lesson Study циклі кемінде үш зерттеу сабағын қамтиды?", options: ["Ашық сабақтар санына қойылатын нормативтер осыны талап етеді", "Оқушылардың нәтижелерін салыстыру үшін сабақты үш түрлі сыныпта өткізу қажет", "Әр сабақтан кейін топ оқушылардың қалай оқығанын талдап, жоспарды түзетеді және өзгерістерді келесі сабақта тексереді", "Топтың әр мүшесі кемінде бір сабақ өткізуі тиіс", "Мұғалімге қорытынды баға қою үшін үш сабақ қажет"], correct: 2 },
+            { id: 12, lecture: 12, text: "Design-Based Research дегеніміз не?", options: ["Құбылыс зерттеушінің араласуынсыз табиғи жағдайда сипатталатын тәсіл", "Әсер барлық айнымалыларды қатаң бақылау арқылы зертханада тексерілетін тәсіл", "Шешім деректер негізінде жобаланып, апробациядан өтіп, жетілдірілетін тәсіл", "Ғылыми жарияланымдар шолу хаттамасы бойынша іріктеліп, талданатын тәсіл", "Қатысушылардың пікірі сауалнама арқылы бір рет өлшенетін тәсіл"], correct: 2 },
+            { id: 13, lecture: 12, text: "DBR-дің «қос нәтижесі» нені қамтиды?", options: ["Зерттеу қорытындысы бойынша ғылыми мақала және конференциядағы баяндама", "Білім алушылардың дайындық деңгейінің кіріс және қорытынды диагностикасы", "Қатысушылардың реакциясы туралы сандық және сапалық деректер", "Студенттердің оң пікірлері және ЖОО әкімшілігінің мақұлдауы", "Практикалық өнім және теориялық үлес (жобалау қағидаттары)"], correct: 4 },
+            { id: 14, lecture: 13, text: "Жаңалық инновациядан немен ерекшеленеді?", options: ["Инновация – құрал, ал жаңалық – оны игеру және енгізу үдерісі", "Жаңалық – құрал, ал инновация – оны игеру және енгізу үдерісі", "Жаңалық – идея, ал инновация – оның ғылыми мақалада сипатталуы", "Жаңалық әрдайым цифрлық, ал инновация әрдайым ұйымдастырушылық сипат болады", "Бұл – білім берудегі кез келген өзгерісті білдіретін синонимдер"], correct: 1 },
+            { id: 15, lecture: 14, text: "К. Левиннің өзгерістер моделі қандай фазаларды бөліп көрсетеді?", options: ["Мәселе – идея – масштабтау", "Диагностика – іске асыру – тексеру", "«Еріту» – өзгерту – «қатыру»", "Жобалау – апробация – талдау", "Бақылау – талдау – қайта тексеру"], correct: 2 },
+            { id: 16, lecture: 13, text: "Геймификация дегеніміз не?", options: ["Оқытуды тікелей іскерлік және рөлдік ойындар арқылы ұйымдастыру", "Ойын дизайнының элементтерін ойыннан тыс контекстерде пайдалану", "Үзіліс кезінде оқушылардың демалуы үшін компьютерлік ойындарды пайдалану", "Пәндік олимпиадалар мен зияткерлік жарыстар өткізу", "Дәстүрлі бағалауды оқушылар рейтингімен толық алмастыру"], correct: 1 },
+            { id: 17, lecture: 13, text: "Инклюзивті бағыттағы жалпы білім беретін мектептер кемсітушілікпен күресудің және баршаға білім беруді қамтамасыз етудің ең тиімді құралы болып табылады деген қағидатты қай халықаралық құжат бекітті?", options: ["Еуропалық жоғары білім берудің бірыңғай кеңістігін құруға бағытталған Болон декларациясы (1999)", "Ерекше білім беру қажеттіліктері бар адамдарды оқыту жөніндегі Дүниежүзілік конференцияда қабылданған Саламанка декларациясы (ЮНЕСКО, 1994)", "Жоғары білімге қатысты біліктіліктерді тану туралы Лиссабон конвенциясы (1997)", "Педагогтердің цифрлық құзыреттерін сипаттайтын DigCompEdu шеңбері (2017)", "Мұғалімнің технологиялық, педагогикалық және пәндік білімдерінің интеграциясын сипаттайтын TPACK моделі"], correct: 1 },
+            { id: 18, lecture: 15, text: "Жасанды интеллекттің «галлюцинациялары» деп нені атайды?", options: ["Жабдықтағы ақаулар салдарынан ЖИ-дің бос немесе бүлінген жауап беруі", "Кірістірілген қауіпсіздік шектеулеріне байланысты модельдің сұраққа жауап беруден бас тартуы", "Шындыққа ұқсас, бірақ жалған ақпаратты, соның ішінде жоқ сілтемелерді генерациялау", "Пайдаланушының мәтіндік сипаттамасы бойынша суреттер мен бейнероликтер жасау", "Сұраныс көп болған кезде тілдік модельдің баяу жұмыс істеуі"], correct: 2 },
+            { id: 19, lecture: 15, text: "Педагогикалық промпттың бес компонентті формуласы қандай компоненттерден тұрады?", options: ["Мақсат, міндеттер, зерттеу әдістері, алынған нәтижелер, қорытынды тұжырымдар", "Рөл, контекст және аудитория, міндет, нәтиже форматы, әдістемелік шектеулер", "Тақырып, мәселе, болжам, зерттеу нысаны, зерттеу пәні", "Сұрақ, жауап, дұрыстығын тексеру, сапаны бағалау, қорытынды есеп", "Алмастыру, толықтыру, модификациялау, қайта анықтау, деректерді талдау"], correct: 1 },
+            { id: 20, lecture: 15, text: "Интеллектуалды тьюторлық жүйелер (ITS) дегеніміз не?", options: ["Жұмыстарды плагиатқа автоматты түрде тексеретін жүйелер", "Рецензияланған ғылыми жарияланымдардың электрондық кітапханалары", "Сабаққа қатысуды есепке алуға және электрондық журнал жүргізуге арналған платформалар", "Библиографиялық тізімдерді автоматты түрде рәсімдеуге арналған бағдарламалар", "Жеке тәлімгердің функцияларын модельдейтін адаптивті жүйелер"], correct: 4 },
+            { id: 21, lecture: 14, text: "Тиімділік көрсеткіші критерийден немен ерекшеленеді?", options: ["Критерий – көрсеткіштің нақты өлшенетін көрінісі", "Көрсеткіш – критерийді қамтитын неғұрлым кең ұғым", "Критерий тек педагогикалық экспериментте ғана қолданылады", "Көрсеткіш – критерийдің нақты өлшенетін көрінісі", "Бұл – инновацияны енгізу нәтижесін білдіретін синонимдер"], correct: 3 },
+            { id: 22, lecture: 13, text: "Педагогикалық инновациялар жаңалықтың сипаты бойынша қандай түрлерге бөлінеді?", options: ["Әдістемелік, технологиялық, ұйымдастырушылық", "Жергілікті, өңірлік, жалпыұлттық", "Қысқа мерзімді, орта мерзімді, ұзақ мерзімді", "Жеке, топтық, ұжымдық", "Мектепке дейінгі, мектептік, жоғары оқу орнындағы"], correct: 0 },
+            { id: 23, lecture: 9, text: "Зерттеу пәні зерттеу нысанынан немен ерекшеленеді?", options: ["Пән – нысанды қамтитын неғұрлым кең зерттеу саласы", "Пән – жұмыс барысында қол жеткізілуге тиіс нәтиже", "Пән – автор зерттейтін нысанның нақты қыры", "Пән – зерттеудің ықтимал нәтижесі туралы болжам", "Пән – зерттеу барысында деректерді жинау және талдау тәсілі"], correct: 2 },
+            { id: 24, lecture: 9, text: "«Математика сабағында формативті бағалау арқылы 5-сынып оқушыларының оқу уәжін дамыту» тақырыбында өзгеріс құралы (интервенция) болып табылатыны:", options: ["Оқушылардың оқу уәжі", "Өзгеріс нысаны ретіндегі бесінші сынып", "Оқыту формасы ретіндегі математика сабағы", "Формативті бағалау", "Жалпы оқушылардың дамуы"], correct: 3 },
+            { id: 25, lecture: 9, text: "Action Research дәстүрлі академиялық зерттеуден немен ерекшеленеді?", options: ["Күнделікті тәжірибеге кіріктірілген және оны жақсарту үшін педагогтердің өздері жүргізеді", "Барлық айнымалыларды қатаң бақылай отырып, зертханалық жағдайда жүргізіледі", "Педагогтердің қатысуынсыз тек сыртқы зертқы зерттеушілер жүргізеді", "Нақты деректерге емес, педагогтің жеке әсерлеріне сүйенеді", "Қалыптасқан тәжірибеге өзгеріс енгізбей, оны сипаттауға бағытталған"], correct: 0 },
+            { id: 26, lecture: 9, text: "Action Research-тің спиральды моделінде рефлексиядан кейін не жүреді?", options: ["Зерттеуді өзгеріссіз аяқтау", "Мақаланы міндетті түрде жариялау", "Әдебиеттерге қайта шолу жасау", "Жиналған деректерді жою", "Қайта жоспарлау және келесі циклге көшу"], correct: 4 },
+            { id: 27, lecture: 11, text: "Төмендегілердің қайсысы Lesson Study циклін зерттеуге АЙНАЛДЫРМАЙДЫ?", options: ["Сұрақ бір ұғымға немесе дағдыға дейін тарылтылған", "«Егер..., онда...» түріндегі болжам бар", "Деректер алдын ала дайындалған құралдармен жиналады", "Қорытынды жазбаша тіркеліп, сабақты өзгертуге алып келеді", "Сабақ комиссия алдында есеп беру үшін өткізіледі"], correct: 4 },
+            { id: 28, lecture: 11, text: "Неліктен C деңгейіндегі оқушымен сұхбатты бейресми түрде және дәптерге сүйене отырып жүргізген дұрыс?", options: ["Сабақ аяқталғаннан кейін мұғалім мен бақылаушылардың уақыты үнемделеді", "Мұны педагогтерді аттестаттау ережелері мен сұхбат хаттамасы талап етеді", "Оқушыға түсіндіргеннен гөрі көрсету оңай, әрі тексеріліп жатқандай сезім азаяды", "C деңгейіндегі оқушы мұғалімнің ауызша сұрақтарына жауап бере алмайды", "Сұхбат қорытындысы бойынша оқушыға сабақ үшін баға қою қажет"], correct: 2 },
+            { id: 29, lecture: 14, text: "Инновацияны енгізу кезінде бастапқы деңгейді (baseline) не үшін тіркейді?", options: ["Онсыз қолайлы цифрлық технологияны таңдау мүмкін емес", "Онсыз өзгерістің жақсаруға әкелгенін дәлелдеу мүмкін емес", "Мұны білім беру ұйымының жыл сайынғы есеп нысаны талап етеді", "Ол инновацияны енгізу мерзімін айтарлықтай қысқартуға мүмкіндік береді", "Ол педагогтер ұжымының қарсылығын болдырмауға көмектеседі"], correct: 1 },
+            { id: 30, lecture: 13, text: "Ойын технологиялары геймификациядан немен ерекшеленеді?", options: ["Ойын технологиялары – әдеттегі үдерістегі ойын элементтері, геймификация – ойын арқылы оқыту", "Ойын технологиялары – тек мектеп жасына дейінгі балаларға, геймификация – тек ЖОО студенттеріне арналған", "Ойын технологиялары – компьютерлік ойындар, геймификация – үстел және рөлдік ойындар", "Ойын технологиялары – ойын арқылы оқыту, геймификация – әдеттегі үдерістегі ойын элементтері", "Ешқандай айырмашылығы жоқ: бұл – оқытуда ойындарды пайдалануды білдіретін синонимдер"], correct: 3 },
+            { id: 31, lecture: 15, text: "Педагогикалық промпттың қай компоненті «студентке дайын жауап бермеу және ойдан шығарылған сілтемелерді болдырмау» талабын қамтиды?", options: ["Рөл және кәсіби ұстаным", "Контекст және аудитория", "Нақты педагогикалық міндет", "Нәтиже форматы", "Әдістемелік шектеулер"], correct: 4 },
+            { id: 32, lecture: 10, text: "Action Research немесе Lesson Study форматындағы дипломдық жұмыстың кіріспесінде зерттеудің қандай негізгі элементтері көрсетіледі?", options: ["Авторлық ұстанымды баяндай отырып, ғылыми әдебиеттерге, теориялар мен тұжырымдамаларға шолу", "Зерттеу циклдерінің қорытындысы бойынша көлемі 1500–2000 сөздік рефлексивті есеп", "Өзектілігі, нысаны, пәні, зерттеу сұрағы, мақсаты, міндеттері, әдістері, жаңалығы мен маңыздылығы", "Бастапқы деңгейдің және өткізілген зерттеу циклдерінің мазмұнының сипаттамасы", "Зерттеудің негізгі нәтижелері, қорытындылары және практикалық ұсынымдары"], correct: 2 },
+            { id: 33, lecture: 10, text: "Педагог топтық жұмыс барлық оқушылардың белсенділігін арттырды деп санайды, бірақ бақылаушы тек бірнеше оқушының ғана белсенді болғанын байқады. Сыншыл дос қандай функцияны атқарды?", options: ["Өткізілген топтық жұмыс үшін педагогке баға қойды", "«Соқыр аймақты» көрсетіп, қорытындыларды түзетуге көмектесті", "Сабақта педагогті алмастырып, топтық жұмысты өзі ұйымдастырды", "Сауалнама деректерін статистикалық өңдеуден өткізді", "Келесі зерттеу циклінің жаңа тақырыбы мен мерзімін бекітті"], correct: 1 },
+            { id: 34, lecture: 10, text: "Неліктен Action Research-те рефлексия оқшауланған болмауы керек?", options: ["Педагогтің жеке рефлексиясына зерттеу ережелері тыйым салады", "Ол зерттеуші-педагогтің уақытын тым көп алады", "Субъективизм орын алуы мүмкін: жетістіктер асыра бағаланып, қателер байқалмай қалады", "Оның нәтижелерін әкімшілік міндетті түрде бекітеді", "Action Research-те рефлексия міндетті кезең болып табылмайды"], correct: 2 },
+            { id: 35, lecture: 10, text: "Қорытынды кезеңде педагог нәтижелерді тек өз әсерлері бойынша бағалайды. Зерттеудің рефлексивті талдауына не кіреді?", options: ["Оқушылардың тоқсандық қорытынды бағалары және бақылау жұмыстарының нәтижелері", "Өткізілген сабақтар туралы тек мектеп әкімшілігі мен әдіскердің пікірі", "Бақылаулар, рефлексивті күнделік, «оқушы дауысы», сыншыл дос пен сарапшының пікірі", "Балаларды оқытуға қанағаттануы туралы ата-аналар арасында жүргізілген сауалнама нәтижелері", "Педагогтің өзін-өзі бағалауы және өткізілген сабақтардан алған жеке әсерлері"], correct: 2 },
+            { id: 36, lecture: 10, text: "Егер педагог цикл барысында болжамды қайта тұжырымдаса, PEARL-мақсаттың қай белгісі көрінеді?", options: ["Purposeful – мақсатқа бағытталған", "Empirical – эмпирикалық", "Adaptive – бейімделгіш", "Reflective – рефлексивті", "Learning-driven – оқуға бағдарланған"], correct: 2 },
+            { id: 37, lecture: 11, text: "Мұғалімге «барлығы тапсырманы түсінді» деп көрінеді. Бақылаушылардың қандай деректері мұны теріске шығара алады?", options: ["Оқушылар тыныш отырып, мұғалімнің түсіндіруін зейін қойып тыңдады", "Сабақ уақытында аяқталып, жоспардың барлық кезеңдері орындалды", "Оқушылардың бір бөлігі мықты оқушылардың әрекеттерін қайталап, шешімді түсіндіре алмады", "Оқушылар орындалған тапсырма жазылған дәптерлерін мұғалімге тез тапсырды", "Мұғалім сабақ жоспарына сыйып, рефлексия өткізіп үлгерді"], correct: 2 },
+            { id: 38, lecture: 14, text: "Педагогтер курстарда жаңа әдісті меңгерді, бірақ мектепте оны қолдануға жағдай жоқ. Т. Гаски моделінің қай деңгейінде тізбек «үзілді»?", options: ["Қатысушылардың реакциясы", "Педагогтердің жаңаны меңгеруі", "Ұйымның қолдауы", "Білім алушылардың нәтижелері", "Инновациялардың диффузиясы"], correct: 2 },
+            { id: 39, lecture: 15, text: "Студент толығымен ЖИ генерациялаған эссе тапсырды. ЭЫДҰ қағидаттарына сәйкес бақылау нысандарын қалай қайта қарастыру керек?", options: ["Барлық оқу сабақтарында компьютерлер мен телефондарға толық тыйым салу", "Бақылауды ешқандай өзгертпей, эссенің бұрынғы нысанын сақтау", "Ауызша қорғауды, аудиториядағы жұмысты, жоба нұсқалары мен рефлексияны талдауды енгізу", "Барлық жазбаша жұмыстарды тек антиплагиат жүйесі арқылы тексеру", "Барлық студенттер үшін эссенің көлемі мен сапасына қойылатын талаптарды төмендету"], correct: 2 },
+            { id: 40, lecture: 13, text: "ЖОО-ның іс-әрекеттерін цифрлық өзгерістер деңгейімен сәйкестендіріңіз: 1) Қағаз журналдар сканерленіп, электрондық форматқа (PDF) ауыстырылды; 2) LMS жүйесіне электрондық журнал енгізілді, бағалар бұрынғы ережелер бойынша қойылады; 3) Үлгерім деректері негізінде жеке білім беру траекторияларына және формативті бағалауға көшті", options: ["1 – цифрландыру (digitalization), 2 – цифрлау (digitization), 3 – цифрлық трансформация (digital transformation)", "1 – цифрлау (digitization), 2 – цифрлық трансформация (digital transformation), 3 – цифрландыру (digitalization)", "1 – цифрлау (digitization), 2 – цифрландыру (digitalization), 3 – цифрлық трансформация (digital transformation)", "1 – цифрлау (digitization), 2 – цифрландыру (digitalization), 3 – цифрландыру (digitalization)", "1 – цифрландыру (digitalization), 2 – цифрлық трансформация (digital transformation), 3 – цифрлық трансформация (digital transformation)"], correct: 2 }
+        ];
+
+        const STORAGE_KEY = 'pedtest_proctoring_db_v2';
+
+        function createInitialDB() {
+            return {
+                users: [
+                    { id: 'u_teacher', username: 'nazym', passwordHash: btoa('Ntekes71'), role: 'teacher', fullName: 'Назым (Оқытушы)', department: 'Педагогика кафедрасы' },
+                    { id: 'u_st1', username: 'student1', passwordHash: btoa('student12345'), role: 'student', fullName: 'Нұрланов Әлихан', course: '3', group: 'ПП-21-1' },
+                    { id: 'u_st2', username: 'student2', passwordHash: btoa('student12345'), role: 'student', fullName: 'Сәтбаева Әсел', course: '3', group: 'ПП-21-1' },
+                    { id: 'u_st3', username: 'student3', passwordHash: btoa('student12345'), role: 'student', fullName: 'Төлегенов Диас', course: '2', group: 'ПП-21-2' }
+                ],
+                tests: [
+                    {
+                        id: 'test_9_15',
+                        subject: 'Педагогикалық зерттеулер және инновациялар',
+                        title: '9–15 дәрістер бойынша тест тапсырмалары (БРР 2)',
+                        questionsCount: 25,
+                        durationMinutes: 30,
+                        isActive: true,
+                        questions: JSON.parse(JSON.stringify(LECTURE_QUESTIONS_40))
+                    }
+                ],
+                attempts: [
+                    {
+                        id: 'att_demo_1',
+                        studentId: 'u_st2',
+                        studentName: 'Сәтбаева Әсел',
+                        studentCourse: '3',
+                        studentGroup: 'ПП-21-1',
+                        testId: 'test_9_15',
+                        testSubject: 'Педагогикалық зерттеулер және инновациялар',
+                        testTitle: '9–15 дәрістер бойынша тест тапсырмалары (БРР 2)',
+                        dateStr: '05.12.2026',
+                        startTime: '10:00:00',
+                        endTime: '10:14:20',
+                        timeSpentText: '14 мин 20 сек',
+                        totalQuestions: 5,
+                        correctCount: 4,
+                        incorrectCount: 1,
+                        unansweredCount: 0,
+                        scorePercentage: 80,
+                        grade: 'Жақсы (B)',
+                        status: 'completed',
+                        terminationReason: '',
+                        violations: [],
+                        snapshots: [],
+                        answersDetail: [
+                            { order: 1, lecture: 9, questionText: LECTURE_QUESTIONS_40[0].text, studentAnswer: 'Курт Левин', correctAnswer: 'Курт Левин', timeSpent: 28, result: 'correct' },
+                            { order: 2, lecture: 14, questionText: LECTURE_QUESTIONS_40[1].text, studentAnswer: 'Ерте ізбасарларға пікір көшбасшылары ретінде сүйену', correctAnswer: 'Ерте ізбасарларға пікір көшбасшылары ретінде сүйену', timeSpent: 34, result: 'correct' },
+                            { order: 3, lecture: 9, questionText: LECTURE_QUESTIONS_40[2].text, studentAnswer: 'Педагогке «соқыр аймақтарды» көруге және тәжірибені объективті бағалауға көмектесетін әріптес-серіктес', correctAnswer: 'Педагогке «соқыр аймақтарды» көруге және тәжірибені объективті бағалауға көмектесетін әріптес-серіктес', timeSpent: 31, result: 'correct' },
+                            { order: 4, lecture: 11, questionText: LECTURE_QUESTIONS_40[8].text, studentAnswer: 'Мұғалімді аттестаттауға және біліктілік санатын арттыруға дайындау', correctAnswer: 'Оқушылардың қалай оқитынын түсіну және оқыту сапасын арттыру үшін нені өзгерту керектігін анықтау', timeSpent: 29, result: 'incorrect' },
+                            { order: 5, lecture: 12, questionText: LECTURE_QUESTIONS_40[11].text, studentAnswer: 'Шешім деректер негізінде жобаланып, апробациядан өтіп, жетілдірілетін тәсіл', correctAnswer: 'Шешім деректер негізінде жобаланып, апробациядан өтіп, жетілдірілетін тәсіл', timeSpent: 25, result: 'correct' }
+                        ]
+                    },
+                    {
+                        id: 'att_demo_2',
+                        studentId: 'u_st3',
+                        studentName: 'Төлегенов Диас',
+                        studentCourse: '2',
+                        studentGroup: 'ПП-21-2',
+                        testId: 'test_9_15',
+                        testSubject: 'Педагогикалық зерттеулер және инновациялар',
+                        testTitle: '9–15 дәрістер бойынша тест тапсырмалары (БРР 2)',
+                        dateStr: '05.12.2026',
+                        startTime: '11:05:00',
+                        endTime: '11:09:12',
+                        timeSpentText: '4 мин 12 сек',
+                        totalQuestions: 5,
+                        correctCount: 2,
+                        incorrectCount: 1,
+                        unansweredCount: 2,
+                        scorePercentage: 40,
+                        grade: 'Қанағаттанарлықсыз (F)',
+                        status: 'terminated_cheating',
+                        terminationReason: 'Академиялық адалдық ережесі 2-рет бұзылғаны үшін тест автоматты түрде тоқтатылды (Басқа браузер қойындысына ауысу).',
+                        violations: [
+                            { time: '11:07:05', type: 'Басқа қойындыға ауысу', desc: 'Студент басқа қойындыға өтті', action: '1-ескерту көрсетілді' },
+                            { time: '11:09:12', type: 'Басқа қойындыға ауысу', desc: 'Екінші рет қойынды ауыстырылды', action: 'Тест дереу тоқтатылды' }
+                        ],
+                        snapshots: [],
+                        answersDetail: [
+                            { order: 1, lecture: 9, questionText: LECTURE_QUESTIONS_40[0].text, studentAnswer: 'Курт Левин', correctAnswer: 'Курт Левин', timeSpent: 20, result: 'correct' },
+                            { order: 2, lecture: 14, questionText: LECTURE_QUESTIONS_40[1].text, studentAnswer: 'Ерте ізбасарларға пікір көшбасшылары ретінде сүйену', correctAnswer: 'Ерте ізбасарларға пікір көшбасшылары ретінде сүйену', timeSpent: 22, result: 'correct' },
+                            { order: 3, lecture: 9, questionText: LECTURE_QUESTIONS_40[2].text, studentAnswer: 'Жеке', correctAnswer: 'Педагогке «соқыр аймақтарды» көруге және тәжірибені объективті бағалауға көмектесетін әріптес-серіктес', timeSpent: 19, result: 'incorrect' },
+                            { order: 4, lecture: 11, questionText: LECTURE_QUESTIONS_40[8].text, studentAnswer: null, correctAnswer: 'Оқушылардың қалай оқитынын түсіну және оқыту сапасын арттыру үшін нені өзгерту керектігін анықтау', timeSpent: 0, result: 'unanswered' },
+                            { order: 5, lecture: 12, questionText: LECTURE_QUESTIONS_40[11].text, studentAnswer: null, correctAnswer: 'Шешім деректер негізінде жобаланып, апробациядан өтіп, жетілдірілетін тәсіл', timeSpent: 0, result: 'unanswered' }
+                        ]
+                    }
+                ]
+            };
+        }
+
+        function loadDB() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) {
+                    const init = createInitialDB();
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(init));
+                    return init;
+                }
+                return JSON.parse(raw);
+            } catch (err) {
+                const init = createInitialDB();
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(init));
+                return init;
+            }
+        }
+
+        function saveDB(data) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        }
+
+        let db = loadDB();
+        let currentUser = null;
+        let selectedTeacherTestId = db.tests[0] ? db.tests[0].id : null;
+        let currentViewingAttemptId = null;
+        let previousViewId = 'studentDashboardView';
+
+        let activeExam = null;
+        let examTimerInterval = null;
+        let questionStartTime = Date.now();
+        let violationCooldown = false;
+        let isFinishingExam = false;
+
+        let cameraStream = null;
+        let snapshotInterval = null;
+
+        let chartInstances = {};
+        const TEACHER_EMAIL_KEY = 'pedtest_teacher_notify_email_v1';
+        // ВПИШИТЕ СЮДА СВОЙ EMAIL ПЕРЕД ЗАГРУЗКОЙ НА GITHUB (например: 'nazym@gmail.com')
+        const DEFAULT_TEACHER_EMAIL = 'nta1971@mail.ru';
+
+        function getSavedTeacherEmail() {
+            try {
+                const saved = (localStorage.getItem(TEACHER_EMAIL_KEY) || '').trim();
+                return saved || DEFAULT_TEACHER_EMAIL.trim();
+            } catch (e) {
+                return DEFAULT_TEACHER_EMAIL.trim();
+            }
+        }
+
+        function saveTeacherEmailSetting() {
+            const input = document.getElementById('teacherEmailInput');
+            if (!input) return;
+            const email = input.value.trim();
+            if (!email || email.indexOf('@') === -1) {
+                showToast('Дұрыс Email мекенжайын енгізіңіз!', 'error');
+                return;
+            }
+            localStorage.setItem(TEACHER_EMAIL_KEY, email);
+            const hint = document.getElementById('emailActivationHint');
+            if (hint) hint.classList.remove('hidden');
+            showToast('Пошта сақталды: ' + email + '. Енді нәтижелер автоматты жіберіледі!', 'success');
+        }
+
+        async function sendAttemptToTeacherEmail(att, manualTrigger) {
+            if (!att) return;
+            const email = getSavedTeacherEmail();
+            if (!email) {
+                if (manualTrigger) {
+                    showToast('Алдымен жоғарыдағы өріске өз поштаңызды (Email) енгізіп сақтаңыз!', 'warning');
+                }
+                return;
+            }
+
+            const answersLines = (att.answersDetail || []).map(function (d) {
+                const st = d.studentAnswer || 'Жауап берілмеген';
+                const mark = d.result === 'correct' ? 'ДҰРЫС' : (d.result === 'incorrect' ? 'ҚАТЕ' : 'ЖАУАПСЫЗ');
+                return d.order + ') [' + mark + '] ' + d.questionText + '\n   Студент: ' + st + ' | Дұрыс: ' + d.correctAnswer;
+            }).join('\n\n');
+
+            const payload = {
+                _subject: 'Тест нәтижесі: ' + att.studentName + ' (' + att.studentGroup + ') — ' + att.scorePercentage + '%',
+                _template: 'table',
+                _captcha: 'false',
+                'Студенттің аты-жөні': att.studentName,
+                'Курс және Тобы': (att.studentCourse ? att.studentCourse + '-курс, ' : '') + att.studentGroup,
+                'Пән және Тест': att.testSubject + ' — ' + att.testTitle,
+                'Күні және Уақыты': att.dateStr + ' (' + att.startTime + ' - ' + att.endTime + ')',
+                'Жұмсалған уақыт': att.timeSpentText,
+                'Нәтижесі': att.scorePercentage + '% (' + att.correctCount + ' / ' + att.totalQuestions + ')',
+                'Қорытынды баға': att.grade,
+                'Мәртебесі': att.status === 'terminated_cheating' ? 'ЕРЕЖЕ БҰЗЫЛДЫ: ' + (att.terminationReason || '') : 'Сәтті аяқталды',
+                'Әр сұрақ бойынша талдау': answersLines
+            };
+
+            try {
+                const res = await fetch('https://formsubmit.co/ajax/' + encodeURIComponent(email), {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify(payload)
+                });
+                if (res.ok) {
+                    if (manualTrigger) {
+                        showToast('Нәтиже ' + email + ' поштасына жіберілді!', 'success');
+                    }
+                } else if (manualTrigger) {
+                    showToast('Поштаға жіберу сәтсіз болды. Поштаны растағаныңызды тексеріңіз.', 'warning');
+                }
+            } catch (err) {
+                if (manualTrigger) {
+                    showToast('Интернет байланысын тексеріңіз.', 'error');
+                }
+            }
+        }
+
+        async function sendTestEmailCheck() {
+            const email = getSavedTeacherEmail();
+            if (!email) {
+                showToast('Алдымен поштаңызды енгізіп «Сақтау» батырмасын басыңыз!', 'warning');
+                return;
+            }
+            showToast('Тесттік хат жіберілуде...', 'info');
+            await sendAttemptToTeacherEmail({
+                studentName: 'Тесттік хабарлама (Жүйе тексерісі)',
+                studentCourse: '3',
+                studentGroup: 'ТЕСТ-ТОП',
+                testSubject: 'Педагогикалық зерттеулер және инновациялар',
+                testTitle: 'Пошта байланысын тексеру',
+                dateStr: formatNowDate(),
+                startTime: formatNowTime(),
+                endTime: formatNowTime(),
+                timeSpentText: '0 мин 10 сек',
+                scorePercentage: 100,
+                correctCount: 1,
+                totalQuestions: 1,
+                grade: 'Өте жақсы (A)',
+                status: 'completed',
+                answersDetail: []
+            }, true);
+        }
+
+        // ==================== GITHUB / ҚҰРЫЛҒЫАРАЛЫҚ ОРТАҚ БАЗА СИНХРОНИЗАЦИЯСЫ ====================
+        const SHARED_CLOUD_URL = 'https://pedtest-proctoring-default-rtdb.firebaseio.com/pedtest_shared_v1.json';
+
+        function mergeDatabases(localData, remoteData) {
+            const base = localData || createInitialDB();
+            if (!remoteData || typeof remoteData !== 'object') return base;
+
+            const mergedUsers = Array.isArray(base.users) ? base.users.slice() : [];
+            if (Array.isArray(remoteData.users)) {
+                remoteData.users.forEach(function (ru) {
+                    if (!ru || !ru.id) return;
+                    const idx = mergedUsers.findIndex(function (lu) { return lu.id === ru.id; });
+                    if (idx === -1) mergedUsers.push(ru);
+                });
+            }
+
+            const mergedTests = Array.isArray(base.tests) && base.tests.length > 0 ? base.tests.slice() : (remoteData.tests || []);
+            if (Array.isArray(remoteData.tests)) {
+                remoteData.tests.forEach(function (rt) {
+                    if (!rt || !rt.id) return;
+                    if (!mergedTests.some(function (lt) { return lt.id === rt.id; })) {
+                        mergedTests.push(rt);
+                    }
+                });
+            }
+
+            const attemptMap = {};
+            if (Array.isArray(remoteData.attempts)) {
+                remoteData.attempts.forEach(function (ra) {
+                    if (ra && ra.id) attemptMap[ra.id] = ra;
+                });
+            }
+            if (Array.isArray(base.attempts)) {
+                base.attempts.forEach(function (la) {
+                    if (la && la.id) attemptMap[la.id] = la;
+                });
+            }
+
+            const mergedAttempts = Object.keys(attemptMap).map(function (k) { return attemptMap[k]; });
+            mergedAttempts.sort(function (a, b) {
+                const ta = parseInt(String(a.id || '').replace(/\D+/g, ''), 10) || 0;
+                const tb = parseInt(String(b.id || '').replace(/\D+/g, ''), 10) || 0;
+                return tb - ta;
+            });
+
+            return {
+                users: mergedUsers,
+                tests: mergedTests,
+                attempts: mergedAttempts
+            };
+        }
+
+        async function pushToCloudDB(dataObj) {
+            try {
+                const payload = {
+                    users: dataObj.users || [],
+                    tests: dataObj.tests || [],
+                    attempts: (dataObj.attempts || []).map(function (a) {
+                        const copy = Object.assign({}, a);
+                        delete copy.snapshots;
+                        return copy;
+                    }),
+                    updatedAt: Date.now()
+                };
+                await fetch(SHARED_CLOUD_URL, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+            } catch (e) {
+                // Офлайн немесе желі шектеуі болса localStorage сақтаулы қалады
+            }
+        }
+
+        async function syncWithCloudDB() {
+            try {
+                const res = await fetch(SHARED_CLOUD_URL, { cache: 'no-store' });
+                if (!res.ok) return;
+                const remoteData = await res.json();
+                if (!remoteData) return;
+
+                db = mergeDatabases(db, remoteData);
+                saveDB(db);
+
+                if (currentUser && currentUser.role === 'student' && !activeExam) {
+                    const myAttempts = db.attempts.filter(function (a) { return a.studentId === currentUser.id; });
+                    const cntEl = document.getElementById('stAttemptsCount');
+                    if (cntEl) cntEl.textContent = myAttempts.length;
+                }
+                if (currentUser && currentUser.role === 'teacher') {
+                    const dashPanel = document.getElementById('teacherTab-dashboard');
+                    if (dashPanel && !dashPanel.classList.contains('hidden')) {
+                        renderTeacherDashboard();
+                    }
+                    const anaPanel = document.getElementById('teacherTab-analytics');
+                    if (anaPanel && !anaPanel.classList.contains('hidden')) {
+                        renderAllCharts();
+                    }
+                }
+            } catch (e) {
+                // Желі қолжетімсіз болған жағдайда жергілікті базамен жұмыс жалғасады
+            }
+        }
+
+        const originalSaveDB = saveDB;
+        saveDB = function (data) {
+            originalSaveDB(data);
+            pushToCloudDB(data);
+        };
+
+        setInterval(function () {
+            if (!activeExam) {
+                syncWithCloudDB();
+            }
+        }, 8000);
+        syncWithCloudDB();
+
+        function showToast(msg, type) {
+            const container = document.getElementById('toastContainer');
+            if (!container) return;
+            const toast = document.createElement('div');
+            const colorMap = {
+                success: 'bg-emerald-600 text-white',
+                error: 'bg-rose-600 text-white',
+                warning: 'bg-amber-500 text-slate-900',
+                info: 'bg-indigo-600 text-white'
+            };
+            toast.className = 'px-4 py-3 rounded-xl shadow-lg text-xs sm:text-sm font-semibold transition-all ' + (colorMap[type] || colorMap.info);
+            toast.textContent = msg;
+            container.appendChild(toast);
+            setTimeout(function () {
+                toast.style.opacity = '0';
+                setTimeout(function () { toast.remove(); }, 250);
+            }, 3200);
+        }
+
+        function showConfirmModal(title, message, onOk) {
+            const modal = document.getElementById('customConfirmModal');
+            const titleEl = document.getElementById('confirmModalTitle');
+            const msgEl = document.getElementById('confirmModalMessage');
+            const okBtn = document.getElementById('confirmOkBtn');
+            const cancelBtn = document.getElementById('confirmCancelBtn');
+            if (!modal || !titleEl || !msgEl || !okBtn || !cancelBtn) {
+                if (typeof onOk === 'function') onOk();
+                return;
+            }
+            titleEl.textContent = title || 'Растау';
+            msgEl.textContent = message || '';
+            modal.classList.remove('hidden');
+
+            function cleanup() {
+                modal.classList.add('hidden');
+                okBtn.removeEventListener('click', handleOk);
+                cancelBtn.removeEventListener('click', handleCancel);
+            }
+            function handleOk() {
+                cleanup();
+                if (typeof onOk === 'function') onOk();
+            }
+            function handleCancel() {
+                cleanup();
+            }
+            okBtn.addEventListener('click', handleOk);
+            cancelBtn.addEventListener('click', handleCancel);
+        }
+
+        function hideAllViews() {
+            ['loginView', 'studentDashboardView', 'examView', 'resultDetailView', 'teacherView'].forEach(function (id) {
+                const el = document.getElementById(id);
+                if (el) el.classList.add('hidden');
+            });
+        }
+
+        function switchLoginRole(role) {
+            const stTab = document.getElementById('roleTabStudent');
+            const thTab = document.getElementById('roleTabTeacher');
+            const stForm = document.getElementById('studentLoginForm');
+            const thForm = document.getElementById('teacherLoginForm');
+            if (!stTab || !thTab || !stForm || !thForm) return;
+
+            if (role === 'teacher') {
+                thTab.className = 'py-2 rounded-lg text-xs font-bold bg-white text-indigo-700 shadow-sm transition';
+                stTab.className = 'py-2 rounded-lg text-xs font-bold text-slate-600 hover:text-indigo-700 transition';
+                thForm.classList.remove('hidden');
+                stForm.classList.add('hidden');
+            } else {
+                stTab.className = 'py-2 rounded-lg text-xs font-bold bg-white text-indigo-700 shadow-sm transition';
+                thTab.className = 'py-2 rounded-lg text-xs font-bold text-slate-600 hover:text-indigo-700 transition';
+                stForm.classList.remove('hidden');
+                thForm.classList.add('hidden');
+            }
+        }
+
+        function handleStudentLoginSubmit(e) {
+            e.preventDefault();
+            const fullName = (document.getElementById('stLoginFullName').value || '').trim();
+            const course = (document.getElementById('stLoginCourse').value || '').trim();
+            const group = (document.getElementById('stLoginGroup').value || '').trim().toUpperCase();
+            if (!fullName || !group) {
+                showToast('Тегі мен атын және тобын толтырыңыз!', 'error');
+                return;
+            }
+            authenticateStudentByDetails(fullName, course, group);
+        }
+
+        function shuffleArray(arr) {
+            const copy = arr.slice();
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                const tmp = copy[i];
+                copy[i] = copy[j];
+                copy[j] = tmp;
+            }
+            return copy;
+        }
+
+        function computeGrade(pct) {
+            if (pct >= 90) return 'Өте жақсы (A)';
+            if (pct >= 75) return 'Жақсы (B)';
+            if (pct >= 50) return 'Қанағаттанарлық (C)';
+            return 'Қанағаттанарлықсыз (F)';
+        }
+
+        function formatNowDate() {
+            const d = new Date();
+            const dd = String(d.getDate()).padStart(2, '0');
+            const mm = String(d.getMonth() + 1).padStart(2, '0');
+            const yyyy = d.getFullYear();
+            return dd + '.' + mm + '.' + yyyy;
+        }
+
+        function formatNowTime() {
+            const d = new Date();
+            const hh = String(d.getHours()).padStart(2, '0');
+            const mm = String(d.getMinutes()).padStart(2, '0');
+            const ss = String(d.getSeconds()).padStart(2, '0');
+            return hh + ':' + mm + ':' + ss;
+        }
+
+        function authenticateStudentByDetails(fullName, course, group) {
+            let studentUser = db.users.find(
+                u => u.role === 'student' &&
+                     u.fullName.toLowerCase() === fullName.toLowerCase() &&
+                     String(u.course || '') === String(course) &&
+                     String(u.group || '').toLowerCase() === group.toLowerCase()
+            );
+
+            if (!studentUser) {
+                studentUser = {
+                    id: 'u_st_' + Date.now(),
+                    username: 'st_' + Date.now(),
+                    passwordHash: btoa('student12345'),
+                    role: 'student',
+                    fullName: fullName,
+                    course: String(course),
+                    group: group
+                };
+                db.users.push(studentUser);
+                saveDB(db);
+            }
+
+            currentUser = studentUser;
+            document.getElementById('mainNavbar').classList.remove('hidden');
+            document.getElementById('navUserName').textContent = studentUser.fullName;
+            document.getElementById('navUserRole').textContent = studentUser.course + '-курс • ' + studentUser.group;
+            document.getElementById('teacherNavTabs').classList.add('hidden');
+            document.getElementById('mobileTeacherTabs').classList.add('hidden');
+            openStudentDashboard();
+            showToast('Қош келдіңіз, ' + studentUser.fullName + ' (' + studentUser.course + '-курс, ' + studentUser.group + ')!', 'success');
+        }
+
+        function handleLoginSubmit(e) {
+            e.preventDefault();
+            const u = document.getElementById('loginUsername').value.trim();
+            const p = document.getElementById('loginPassword').value;
+            authenticateUser(u, p);
+        }
+
+        function authenticateUser(username, password) {
+            if (username !== 'nazym' || password !== 'Ntekes71') {
+                showToast('Оқытушы бөліміне кіруге рұқсат жоқ! Логин немесе құпиясөз қате.', 'error');
+                return;
+            }
+            let user = db.users.find(function (item) {
+                return item.role === 'teacher' && item.username === 'nazym';
+            });
+            if (!user) {
+                user = {
+                    id: 'u_teacher',
+                    username: 'nazym',
+                    passwordHash: btoa('Ntekes71'),
+                    role: 'teacher',
+                    fullName: 'Назым (Оқытушы)',
+                    department: 'Педагогика кафедрасы'
+                };
+                db.users.push(user);
+            } else {
+                user.passwordHash = btoa('Ntekes71');
+            }
+            saveDB(db);
+            currentUser = user;
+            document.getElementById('mainNavbar').classList.remove('hidden');
+            document.getElementById('navUserName').textContent = user.fullName;
+
+            if (user.role === 'teacher') {
+                document.getElementById('navUserRole').textContent = 'Оқытушы';
+                document.getElementById('teacherNavTabs').classList.remove('hidden');
+                document.getElementById('mobileTeacherTabs').classList.remove('hidden');
+                openTeacherView('dashboard');
+            }
+            showToast('Қош келдіңіз, ' + user.fullName + '!', 'success');
+        }
+
+        function logoutUser() {
+            stopCameraProctoring();
+            currentUser = null;
+            document.getElementById('mainNavbar').classList.add('hidden');
+            document.getElementById('loginUsername').value = '';
+            document.getElementById('loginPassword').value = '';
+            hideAllViews();
+            switchLoginRole('student');
+            document.getElementById('loginView').classList.remove('hidden');
+        }
+
+        // ==================== СТУДЕНТ КАБИНЕТІ ====================
+        function openStudentDashboard() {
+            hideAllViews();
+            document.getElementById('studentDashboardView').classList.remove('hidden');
+
+            document.getElementById('stFullName').textContent = currentUser.fullName;
+            document.getElementById('stCourseNum').textContent = (currentUser.course || '—') + '-курс';
+            document.getElementById('stGroupName').textContent = currentUser.group;
+
+            const myAttempts = db.attempts.filter(a => a.studentId === currentUser.id);
+            document.getElementById('stAttemptsCount').textContent = myAttempts.length;
+
+            const testsGrid = document.getElementById('studentTestsGrid');
+            const activeTests = db.tests.filter(t => t.isActive);
+
+            if (activeTests.length === 0) {
+                testsGrid.innerHTML = '<div class="glass-card p-6 text-center text-slate-500 col-span-2">Қазір белсенді тесттер жоқ.</div>';
+            } else {
+                testsGrid.innerHTML = activeTests.map(t => {
+                    const qCount = Math.min(25, t.questions.length);
+                    return `
+                        <div class="glass-card p-6 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between gap-2 mb-2">
+                                    <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-sky-100 text-sky-800">${t.subject}</span>
+                                    <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-700">Белсенді</span>
+                                </div>
+                                <h4 class="text-lg font-extrabold text-slate-900 mt-2">${t.title}</h4>
+                                <p class="text-xs text-slate-500 mt-1">Сұрақтар мен 5 жауап нұсқасы әр студентке кездейсоқ ретпен араластырылып беріледі.</p>
+                            </div>
+                            <div class="mt-5 pt-4 border-t border-slate-100">
+                                <div class="flex items-center justify-between text-xs text-slate-600 mb-4">
+                                    <span><i class="bi bi-question-circle text-indigo-600 mr-1"></i>Сұрақтар саны: <strong>${qCount}</strong></span>
+                                    <span><i class="bi bi-clock text-sky-600 mr-1"></i>Уақыты: <strong>${t.durationMinutes} мин</strong></span>
+                                </div>
+                                <button onclick="startExam('${t.id}')" class="w-full py-3 rounded-xl btn-gradient font-bold text-sm">
+                                    <i class="bi bi-play-circle-fill mr-1.5"></i>Тест тапсыруды бастау
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            const historyBody = document.getElementById('studentHistoryBody');
+            if (myAttempts.length === 0) {
+                historyBody.innerHTML = '<tr><td colspan="7" class="px-4 py-6 text-center text-slate-400">Сіз әлі тест тапсырмадыңыз.</td></tr>';
+            } else {
+                historyBody.innerHTML = myAttempts.map(att => {
+                    const statusBadge = att.status === 'terminated_cheating'
+                        ? '<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-700">Ереже бұзылды</span>'
+                        : '<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700">Аяқталды</span>';
+                    return `
+                        <tr>
+                            <td class="px-4 py-3 font-semibold text-slate-800">${att.testTitle}</td>
+                            <td class="px-4 py-3 text-slate-600">${att.dateStr}</td>
+                            <td class="px-4 py-3 text-slate-600">${att.timeSpentText}</td>
+                            <td class="px-4 py-3 font-extrabold text-indigo-700">${att.scorePercentage}% (${att.correctCount}/${att.totalQuestions})</td>
+                            <td class="px-4 py-3"><span class="px-2.5 py-1 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700">${att.grade}</span></td>
+                            <td class="px-4 py-3">${statusBadge}</td>
+                            <td class="px-4 py-3 text-right">
+                                <button onclick="viewAttemptDetail('${att.id}', 'studentDashboardView')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-50 text-indigo-700 hover:bg-indigo-100">
+                                    Нәтиже
+                                </button>
+                            </td>
+                        </tr>
+                    `;
+                }).join('');
+            }
+        }
+
+        // ==================== ВЕБ-КАМЕРА ПРОКТОРИНГІ ====================
+        async function ensureCameraProctoring(fromOverlay = false) {
+            const videoEl = document.getElementById('proctorVideoPreview');
+            const fallbackEl = document.getElementById('proctorCameraFallback');
+            const camOverlay = document.getElementById('cameraRequiredOverlay');
+
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                if (fallbackEl) fallbackEl.classList.remove('hidden');
+                recordAntiCheatingViolation('camera_unavailable', 'Браузерде веб-камера API қолжетімсіз.');
+                return false;
+            }
+
+            try {
+                if (!cameraStream || cameraStream.getTracks().some(t => t.readyState === 'ended')) {
+                    cameraStream = await navigator.mediaDevices.getUserMedia({
+                        video: { width: { ideal: 320 }, height: { ideal: 240 }, facingMode: 'user' },
+                        audio: false
+                    });
+
+                    const mainTrack = cameraStream.getVideoTracks()[0];
+                    if (mainTrack) {
+                        mainTrack.onended = function () {
+                            if (activeExam && !isFinishingExam) {
+                                if (fallbackEl) fallbackEl.classList.remove('hidden');
+                                if (camOverlay) camOverlay.classList.remove('hidden');
+                                recordAntiCheatingViolation('camera_stopped', 'Тест кезінде веб-камера өшірілді немесе ажыратылды.');
+                            }
+                        };
+                    }
+                }
+
+                if (videoEl) {
+                    videoEl.srcObject = cameraStream;
+                    await videoEl.play().catch(function () {});
+                }
+                if (fallbackEl) fallbackEl.classList.add('hidden');
+                if (camOverlay) camOverlay.classList.add('hidden');
+
+                if (!snapshotInterval) {
+                    snapshotInterval = setInterval(function () {
+                        if (activeExam && !isFinishingExam) {
+                            captureCameraSnapshot('Автоматты бақылау кадры');
+                        }
+                    }, 25000);
+                }
+
+                setTimeout(function () {
+                    if (activeExam && !isFinishingExam) {
+                        captureCameraSnapshot('Тест басталу кадры');
+                    }
+                }, 900);
+
+                return true;
+            } catch (err) {
+                if (fallbackEl) fallbackEl.classList.remove('hidden');
+                if (camOverlay) camOverlay.classList.remove('hidden');
+                if (!fromOverlay) {
+                    recordAntiCheatingViolation('camera_denied', 'Веб-камераға рұқсат берілмеді немесе қосылмады.');
+                } else {
+                    showToast('Камераға рұқсат берілмеді! Браузер параметрлерін тексеріңіз.', 'error');
+                }
+                return false;
+            }
+        }
+
+        function captureCameraSnapshot(label) {
+            if (!activeExam) return;
+            const videoEl = document.getElementById('proctorVideoPreview');
+            if (!videoEl || !cameraStream || videoEl.readyState < 2) return;
+
+            try {
+                const canvas = document.createElement('canvas');
+                canvas.width = 240;
+                canvas.height = 160;
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(videoEl, 0, 0, canvas.width, canvas.height);
+                const dataUrl = canvas.toDataURL('image/jpeg', 0.65);
+
+                activeExam.snapshots.push({
+                    time: formatNowTime(),
+                    label: label || 'Бақылау кадры',
+                    image: dataUrl
+                });
+
+                const counterEl = document.getElementById('cameraSnapshotCounter');
+                if (counterEl) {
+                    counterEl.textContent = activeExam.snapshots.length + ' кадр';
+                }
+            } catch (e) {
+                // Қате болса өткізіп жіберу
+            }
+        }
+
+        function stopCameraProctoring() {
+            if (snapshotInterval) {
+                clearInterval(snapshotInterval);
+                snapshotInterval = null;
+            }
+            if (cameraStream) {
+                cameraStream.getTracks().forEach(function (track) {
+                    track.stop();
+                });
+                cameraStream = null;
+            }
+            const videoEl = document.getElementById('proctorVideoPreview');
+            if (videoEl) {
+                videoEl.srcObject = null;
+            }
+            document.getElementById('cameraRequiredOverlay').classList.add('hidden');
+        }
+
+        // ==================== ТЕСТІЛЕУ МЕХАНИЗМІ ====================
+        async function startExam(testId) {
+            if (!currentUser || currentUser.role !== 'student') {
+                showToast('Тестті тек студент тапсыра алады!', 'error');
+                return;
+            }
+            const test = db.tests.find(t => t.id === testId);
+            if (!test || !test.questions.length) {
+                showToast('Бұл тестте сұрақтар жоқ!', 'error');
+                return;
+            }
+
+            const count = Math.min(25, test.questions.length);
+            const chosenQuestions = shuffleArray(test.questions).slice(0, count);
+
+            const preparedQuestions = chosenQuestions.map(function (q, idx) {
+                const indexedOpts = q.options.map(function (optText, origIdx) {
+                    return { text: optText, isCorrect: origIdx === q.correct };
+                });
+                const shuffledOpts = shuffleArray(indexedOpts);
+                return {
+                    order: idx + 1,
+                    lecture: q.lecture,
+                    questionText: q.text,
+                    shuffledOptions: shuffledOpts,
+                    selectedOptionIndex: null,
+                    timeSpent: 0
+                };
+            });
+
+            isFinishingExam = false;
+            violationCooldown = false;
+
+            activeExam = {
+                id: 'att_' + Date.now(),
+                studentId: currentUser.id,
+                studentName: currentUser.fullName,
+                studentCourse: currentUser.course || '',
+                studentGroup: currentUser.group,
+                testId: test.id,
+                testSubject: test.subject,
+                testTitle: test.title,
+                dateStr: formatNowDate(),
+                startTime: formatNowTime(),
+                startedAtMs: Date.now(),
+                remainingSeconds: test.durationMinutes * 60,
+                currentIndex: 0,
+                warningsCount: 0,
+                violations: [],
+                snapshots: [],
+                questions: preparedQuestions
+            };
+
+            hideAllViews();
+            document.getElementById('examView').classList.remove('hidden');
+            document.getElementById('examSubjectLabel').textContent = test.subject;
+            document.getElementById('examTitleLabel').textContent = test.title;
+            document.getElementById('examTotalCount').textContent = preparedQuestions.length;
+            document.getElementById('examWarningsBadge').textContent = '0';
+            document.getElementById('cameraSnapshotCounter').textContent = '0 кадр';
+
+            enterFullscreenMode();
+            ensureCameraProctoring(false).catch(function () {});
+
+            questionStartTime = Date.now();
+            renderExamQuestion();
+            renderExamNavGrid();
+            updateExamProgress();
+
+            if (examTimerInterval) clearInterval(examTimerInterval);
+            updateTimerUI();
+            examTimerInterval = setInterval(function () {
+                if (!activeExam || isFinishingExam) return;
+                activeExam.remainingSeconds--;
+                updateTimerUI();
+                if (activeExam.remainingSeconds <= 0) {
+                    finalizeExam('timeout', 'Тестке берілген уақыт аяқталды.');
+                }
+            }, 1000);
+        }
+
+        function enterFullscreenMode() {
+            const elem = document.documentElement;
+            if (elem.requestFullscreen) {
+                elem.requestFullscreen().catch(function () {});
+            } else if (elem.webkitRequestFullscreen) {
+                elem.webkitRequestFullscreen();
+            }
+            document.getElementById('fullscreenOverlay').classList.add('hidden');
+        }
+
+        function updateTimerUI() {
+            if (!activeExam) return;
+            const sec = Math.max(0, activeExam.remainingSeconds);
+            const m = String(Math.floor(sec / 60)).padStart(2, '0');
+            const s = String(sec % 60).padStart(2, '0');
+            document.getElementById('examTimerDisplay').textContent = m + ':' + s;
+        }
+
+        function recordQuestionSpentTime() {
+            if (!activeExam) return;
+            const qObj = activeExam.questions[activeExam.currentIndex];
+            const elapsed = Math.max(1, Math.round((Date.now() - questionStartTime) / 1000));
+            qObj.timeSpent += elapsed;
+            questionStartTime = Date.now();
+        }
+
+        function renderExamQuestion() {
+            if (!activeExam) return;
+            const qObj = activeExam.questions[activeExam.currentIndex];
+            const letters = ['A', 'B', 'C', 'D', 'E'];
+
+            document.getElementById('examQuestionBadge').textContent = 'Сұрақ ' + qObj.order + ' / ' + activeExam.questions.length;
+            document.getElementById('examLectureBadge').textContent = qObj.lecture + '-дәріс';
+            document.getElementById('examQuestionText').textContent = qObj.questionText;
+
+            const optsContainer = document.getElementById('examOptionsContainer');
+            optsContainer.innerHTML = qObj.shuffledOptions.map(function (opt, idx) {
+                const isSelected = qObj.selectedOptionIndex === idx;
+                return `
+                    <div onclick="chooseExamOption(${idx})"
+                         class="option-tile ${isSelected ? 'selected' : ''} p-4 cursor-pointer flex items-center gap-3.5">
+                        <div class="w-8 h-8 rounded-lg ${isSelected ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-indigo-700'} font-extrabold text-sm flex items-center justify-center shrink-0">
+                            ${letters[idx]}
+                        </div>
+                        <div class="text-sm font-medium text-slate-800">${opt.text}</div>
+                    </div>
+                `;
+            }).join('');
+
+            document.getElementById('prevQuestionBtn').disabled = activeExam.currentIndex === 0;
+            document.getElementById('nextQuestionBtn').disabled = activeExam.currentIndex === activeExam.questions.length - 1;
+
+            document.querySelectorAll('.exam-nav-pill').forEach(function (btn, i) {
+                btn.classList.remove('ring-2', 'ring-indigo-600', 'bg-indigo-600', 'text-white');
+                if (i === activeExam.currentIndex) {
+                    btn.classList.add('ring-2', 'ring-indigo-600', 'bg-indigo-600', 'text-white');
+                }
+            });
+        }
+
+        function chooseExamOption(optIdx) {
+            if (!activeExam || isFinishingExam) return;
+            const qObj = activeExam.questions[activeExam.currentIndex];
+            qObj.selectedOptionIndex = optIdx;
+            renderExamQuestion();
+            renderExamNavGrid();
+            updateExamProgress();
+        }
+
+        function navigateQuestion(step) {
+            if (!activeExam) return;
+            const nextIdx = activeExam.currentIndex + step;
+            if (nextIdx >= 0 && nextIdx < activeExam.questions.length) {
+                recordQuestionSpentTime();
+                activeExam.currentIndex = nextIdx;
+                renderExamQuestion();
+            }
+        }
+
+        function jumpToQuestion(idx) {
+            if (!activeExam) return;
+            recordQuestionSpentTime();
+            activeExam.currentIndex = idx;
+            renderExamQuestion();
+        }
+
+        function renderExamNavGrid() {
+            if (!activeExam) return;
+            const grid = document.getElementById('examQuestionNavGrid');
+            grid.innerHTML = activeExam.questions.map(function (q, idx) {
+                const answered = q.selectedOptionIndex !== null;
+                const isCurrent = idx === activeExam.currentIndex;
+                let cls = 'bg-slate-100 text-slate-700 border-slate-300';
+                if (isCurrent) {
+                    cls = 'bg-indigo-600 text-white border-indigo-600 ring-2 ring-indigo-300';
+                } else if (answered) {
+                    cls = 'bg-emerald-100 text-emerald-800 border-emerald-400';
+                }
+                return `
+                    <button type="button" onclick="jumpToQuestion(${idx})"
+                            class="exam-nav-pill h-9 rounded-lg border text-xs font-bold transition ${cls}">
+                        ${q.order}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function updateExamProgress() {
+            if (!activeExam) return;
+            const answered = activeExam.questions.filter(function (q) { return q.selectedOptionIndex !== null; }).length;
+            const total = activeExam.questions.length;
+            document.getElementById('examAnsweredCount').textContent = answered;
+            const pct = total > 0 ? Math.round((answered / total) * 100) : 0;
+            document.getElementById('examProgressBar').style.width = pct + '%';
+        }
+
+        function confirmManualFinishExam() {
+            showConfirmModal(
+                'Тестті аяқтау',
+                'Тестті аяқтап, нәтижені тапсыруға сенімдісіз бе?',
+                function () {
+                    finalizeExam('completed', '');
+                }
+            );
+        }
+
+        function finalizeExam(status, reasonText) {
+            if (!activeExam || isFinishingExam) return;
+            isFinishingExam = true;
+
+            if (examTimerInterval) {
+                clearInterval(examTimerInterval);
+                examTimerInterval = null;
+            }
+            recordQuestionSpentTime();
+            captureCameraSnapshot('Тест аяқталу кадры');
+            stopCameraProctoring();
+
+            if (document.fullscreenElement && document.exitFullscreen) {
+                document.exitFullscreen().catch(function () {});
+            }
+
+            let correctCount = 0;
+            let incorrectCount = 0;
+            let unansweredCount = 0;
+
+            const answersDetail = activeExam.questions.map(function (q) {
+                const correctOpt = q.shuffledOptions.find(function (o) { return o.isCorrect; });
+                const chosenOpt = q.selectedOptionIndex !== null ? q.shuffledOptions[q.selectedOptionIndex] : null;
+
+                let res = 'unanswered';
+                if (!chosenOpt) {
+                    unansweredCount++;
+                    res = 'unanswered';
+                } else if (chosenOpt.isCorrect) {
+                    correctCount++;
+                    res = 'correct';
+                } else {
+                    incorrectCount++;
+                    res = 'incorrect';
+                }
+
+                return {
+                    order: q.order,
+                    lecture: q.lecture,
+                    questionText: q.questionText,
+                    studentAnswer: chosenOpt ? chosenOpt.text : null,
+                    correctAnswer: correctOpt ? correctOpt.text : '',
+                    timeSpent: q.timeSpent,
+                    result: res
+                };
+            });
+
+            const totalQ = activeExam.questions.length;
+            const pct = totalQ > 0 ? Math.round((correctCount / totalQ) * 1000) / 10 : 0;
+            const spentSec = Math.max(1, Math.round((Date.now() - activeExam.startedAtMs) / 1000));
+            const mins = Math.floor(spentSec / 60);
+            const secs = spentSec % 60;
+
+            const completedAttempt = {
+                id: activeExam.id,
+                studentId: activeExam.studentId,
+                studentName: activeExam.studentName,
+                studentCourse: activeExam.studentCourse || '',
+                studentGroup: activeExam.studentGroup,
+                testId: activeExam.testId,
+                testSubject: activeExam.testSubject,
+                testTitle: activeExam.testTitle,
+                dateStr: activeExam.dateStr,
+                startTime: activeExam.startTime,
+                endTime: formatNowTime(),
+                timeSpentText: mins + ' мин ' + secs + ' сек',
+                totalQuestions: totalQ,
+                correctCount: correctCount,
+                incorrectCount: incorrectCount,
+                unansweredCount: unansweredCount,
+                scorePercentage: pct,
+                grade: computeGrade(pct),
+                status: status,
+                terminationReason: reasonText || '',
+                violations: activeExam.violations,
+                snapshots: activeExam.snapshots,
+                answersDetail: answersDetail
+            };
+
+            db.attempts.unshift(completedAttempt);
+            saveDB(db);
+            pushToCloudDB(db);
+            sendAttemptToTeacherEmail(completedAttempt, false);
+            const finishedId = completedAttempt.id;
+            activeExam = null;
+
+            if (status === 'terminated_cheating') {
+                showToast('Академиялық адалдық ережесі 2-рет бұзылды! Тест тоқтатылды.', 'error');
+            } else {
+                showToast('Тест сәтті аяқталды! Нәтиже есептелді.', 'success');
+            }
+
+            viewAttemptDetail(finishedId, 'studentDashboardView');
+        }
+
+        // ==================== ANTI-CHEATING БАҚЫЛАУ ====================
+        function recordAntiCheatingViolation(typeLabel, description) {
+            if (!activeExam || isFinishingExam || violationCooldown) return;
+            violationCooldown = true;
+            setTimeout(function () { violationCooldown = false; }, 1200);
+
+            captureCameraSnapshot('Ереже бұзу сәті (' + typeLabel + ')');
+
+            activeExam.warningsCount += 1;
+            const count = activeExam.warningsCount;
+            document.getElementById('examWarningsBadge').textContent = count + ' / 2';
+
+            if (count === 1) {
+                activeExam.violations.push({
+                    time: formatNowTime(),
+                    type: typeLabel,
+                    desc: description,
+                    action: '1-ескерту көрсетілді'
+                });
+                document.getElementById('antiCheatWarningText').textContent = description;
+                document.getElementById('antiCheatWarningModal').classList.remove('hidden');
+            } else {
+                const reason = 'Академиялық адалдық ережесі 2-рет бұзылғаны үшін тест автоматты түрде тоқтатылды (' + typeLabel + ': ' + description + ').';
+                activeExam.violations.push({
+                    time: formatNowTime(),
+                    type: typeLabel,
+                    desc: description,
+                    action: 'Тест дереу тоқтатылды'
+                });
+                finalizeExam('terminated_cheating', reason);
+            }
+        }
+
+        function dismissWarningAndResume() {
+            document.getElementById('antiCheatWarningModal').classList.add('hidden');
+            enterFullscreenMode();
+            ensureCameraProctoring(true);
+        }
+
+        document.addEventListener('visibilitychange', function () {
+            if (document.hidden && activeExam && !isFinishingExam) {
+                recordAntiCheatingViolation('Басқа қойындыға өту', 'Студент тест барысында басқа браузер қойындысына ауысты.');
+            }
+        });
+
+        window.addEventListener('blur', function () {
+            if (activeExam && !isFinishingExam) {
+                recordAntiCheatingViolation('Терезе фокусын жоғалту', 'Браузер терезесі белсенді емес күйге ауысты.');
+            }
+        });
+
+        document.addEventListener('fullscreenchange', function () {
+            if (!document.fullscreenElement && activeExam && !isFinishingExam) {
+                document.getElementById('fullscreenOverlay').classList.remove('hidden');
+                recordAntiCheatingViolation('Толық экраннан шығу', 'Студент толық экран режимінен шықты.');
+            }
+        });
+
+        document.addEventListener('contextmenu', function (e) {
+            if (activeExam && !isFinishingExam) {
+                e.preventDefault();
+                recordAntiCheatingViolation('Оң жақ батырма', 'Тест кезінде тінтуірдің оң жақ батырмасы басылды.');
+            }
+        });
+
+        document.addEventListener('keydown', function (e) {
+            if (activeExam && !isFinishingExam) {
+                if ((e.ctrlKey || e.metaKey) && ['c', 'v', 'x', 'u', 's', 'p'].indexOf(e.key.toLowerCase()) !== -1) {
+                    e.preventDefault();
+                    recordAntiCheatingViolation('Көшіру/Қою шектеуі', 'Тыйым салынған пернелер тіркесімі: Ctrl+' + e.key.toUpperCase());
+                }
+            }
+        });
+
+        // ==================== НӘТИЖЕ ЖӘНЕ СҰРАҚТАР ТАЛДАУЫ ====================
+        function viewAttemptDetail(attemptId, backViewId) {
+            const att = db.attempts.find(function (a) { return a.id === attemptId; });
+            if (!att) return;
+
+            currentViewingAttemptId = attemptId;
+            previousViewId = backViewId || (currentUser && currentUser.role === 'teacher' ? 'teacherView' : 'studentDashboardView');
+
+            hideAllViews();
+            document.getElementById('resultDetailView').classList.remove('hidden');
+
+            document.getElementById('detTestBadge').textContent = att.testSubject + ' — ' + att.testTitle;
+            document.getElementById('detStudentName').textContent = att.studentName + ' (' + (att.studentCourse ? att.studentCourse + '-курс, ' : '') + att.studentGroup + ')';
+            document.getElementById('detMetaInfo').textContent =
+                'Күні: ' + att.dateStr + ' • Басталды: ' + att.startTime + ' • Аяқталды: ' + att.endTime + ' • Жұмсалған уақыт: ' + att.timeSpentText;
+
+            document.getElementById('detScorePercent').textContent = att.scorePercentage + '%';
+            document.getElementById('detGradeBadge').textContent = att.grade;
+
+            document.getElementById('detTotalQ').textContent = att.totalQuestions;
+            document.getElementById('detCorrectQ').textContent = att.correctCount;
+            document.getElementById('detIncorrectQ').textContent = att.incorrectCount;
+            document.getElementById('detUnansweredQ').textContent = att.unansweredCount;
+
+            const vBox = document.getElementById('detViolationsBox');
+            if (att.violations && att.violations.length > 0) {
+                vBox.classList.remove('hidden');
+                document.getElementById('detTerminationReason').textContent = att.terminationReason || 'Академиялық адалдық ережесі бұзылды.';
+                document.getElementById('detViolationsBody').innerHTML = att.violations.map(function (v) {
+                    return `
+                        <tr>
+                            <td class="px-3 py-2 font-mono">${v.time}</td>
+                            <td class="px-3 py-2 font-bold text-rose-700">${v.type}</td>
+                            <td class="px-3 py-2">${v.desc}</td>
+                            <td class="px-3 py-2"><span class="px-2 py-0.5 rounded bg-rose-100 text-rose-800 font-semibold">${v.action}</span></td>
+                        </tr>
+                    `;
+                }).join('');
+            } else {
+                vBox.classList.add('hidden');
+            }
+
+            const snapBox = document.getElementById('detSnapshotsBox');
+            const snapGrid = document.getElementById('detSnapshotsGrid');
+            if (att.snapshots && att.snapshots.length > 0) {
+                snapBox.classList.remove('hidden');
+                snapGrid.innerHTML = att.snapshots.map(function (sp) {
+                    return `
+                        <div class="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-xs">
+                            <img src="${sp.image}" alt="${sp.label}" class="w-full h-28 object-cover">
+                            <div class="p-2 text-[11px]">
+                                <div class="font-bold text-slate-800">${sp.label}</div>
+                                <div class="text-slate-500 font-mono">${sp.time}</div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            } else {
+                snapBox.classList.add('hidden');
+                snapGrid.innerHTML = '';
+            }
+
+            const answersSection = document.getElementById('detAnswersSection');
+            if (currentUser && currentUser.role === 'student') {
+                answersSection.classList.add('hidden');
+            } else {
+                answersSection.classList.remove('hidden');
+                const body = document.getElementById('detAnswersBody');
+                body.innerHTML = att.answersDetail.map(function (row) {
+                    let trClass = 'bg-white';
+                    let badge = '';
+                    if (row.result === 'correct') {
+                        trClass = 'bg-emerald-50/80';
+                        badge = '<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-600 text-white">Дұрыс</span>';
+                    } else if (row.result === 'incorrect') {
+                        trClass = 'bg-rose-50/80';
+                        badge = '<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-rose-600 text-white">Қате</span>';
+                    } else {
+                        trClass = 'bg-amber-50/80';
+                        badge = '<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-400 text-slate-900">Жауапсыз</span>';
+                    }
+
+                    const stAnsText = row.studentAnswer
+                        ? '<span class="' + (row.result === 'correct' ? 'text-emerald-800 font-bold' : 'text-rose-800 font-bold') + '">' + row.studentAnswer + '</span>'
+                        : '<span class="italic text-amber-800">Жауап берілмеген</span>';
+
+                    return `
+                        <tr class="${trClass}">
+                            <td class="px-3 py-3 font-bold text-center">${row.order}</td>
+                            <td class="px-3 py-3">
+                                <span class="text-[11px] font-bold text-indigo-600 block mb-0.5">${row.lecture}-дәріс</span>
+                                <span class="font-medium text-slate-900">${row.questionText}</span>
+                            </td>
+                            <td class="px-3 py-3">${stAnsText}</td>
+                            <td class="px-3 py-3 text-emerald-700 font-bold">${row.correctAnswer}</td>
+                            <td class="px-3 py-3 text-center font-mono text-xs">${row.timeSpent} сек</td>
+                            <td class="px-3 py-3 text-center">${badge}</td>
+                        </tr>
+                    `;
+                }).join('');
+            }
+        }
+
+        function goBackFromResult() {
+            if (currentUser && currentUser.role === 'teacher') {
+                openTeacherView('dashboard');
+            } else {
+                openStudentDashboard();
+            }
+        }
+
+        // ==================== ОҚЫТУШЫ ПАНЕЛІ ====================
+        function openTeacherView(tabName) {
+            if (!currentUser || currentUser.role !== 'teacher') {
+                showToast('Қатынауға тыйым салынған! Бұл бөлім тек оқытушыға арналған.', 'error');
+                if (currentUser && currentUser.role === 'student') {
+                    openStudentDashboard();
+                }
+                return;
+            }
+            hideAllViews();
+            document.getElementById('teacherView').classList.remove('hidden');
+            switchTeacherTab(tabName || 'dashboard');
+        }
+
+        function switchTeacherTab(tabName) {
+            if (!currentUser || currentUser.role !== 'teacher') {
+                showToast('Студентке оқытушы бөліміне кіруге болмайды!', 'error');
+                return;
+            }
+            document.querySelectorAll('.teacher-tab-panel').forEach(function (el) { el.classList.add('hidden'); });
+            const target = document.getElementById('teacherTab-' + tabName);
+            if (target) target.classList.remove('hidden');
+
+            document.querySelectorAll('.teacher-tab-btn').forEach(function (btn) {
+                if (btn.dataset.ttab === tabName) {
+                    btn.className = 'teacher-tab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-indigo-700 shadow-sm';
+                } else {
+                    btn.className = 'teacher-tab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-indigo-700';
+                }
+            });
+
+            if (tabName === 'dashboard') renderTeacherDashboard();
+            if (tabName === 'students') renderTeacherStudents();
+            if (tabName === 'analytics') renderAllCharts();
+        }
+
+        function renderTeacherDashboard() {
+            const emailInput = document.getElementById('teacherEmailInput');
+            if (emailInput && !emailInput.value) {
+                emailInput.value = getSavedTeacherEmail();
+            }
+            const students = db.users.filter(function (u) { return u.role === 'student'; });
+            const totalQ = db.tests.reduce(function (sum, t) { return sum + t.questions.length; }, 0);
+            const attempts = db.attempts;
+            const avg = attempts.length > 0
+                ? Math.round((attempts.reduce(function (s, a) { return s + a.scorePercentage; }, 0) / attempts.length) * 10) / 10
+                : 0;
+
+            document.getElementById('kpiStudentsCount').textContent = students.length;
+            document.getElementById('kpiQuestionsCount').textContent = totalQ;
+            document.getElementById('kpiAttemptsCount').textContent = attempts.length;
+            document.getElementById('kpiAvgScore').textContent = avg + '%';
+
+            const query = (document.getElementById('resultSearchInput').value || '').toLowerCase().trim();
+            const filtered = attempts.filter(function (a) {
+                return a.studentName.toLowerCase().indexOf(query) !== -1 || a.studentGroup.toLowerCase().indexOf(query) !== -1;
+            });
+
+            const tbody = document.getElementById('teacherAttemptsBody');
+            if (filtered.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="8" class="px-4 py-6 text-center text-slate-400">Нәтижелер табылмады.</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(function (att) {
+                const isCheated = att.status === 'terminated_cheating';
+                const statusBadge = isCheated
+                    ? '<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-700">Ереже бұзылды</span>'
+                    : '<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700">Аяқталды</span>';
+
+                return `
+                    <tr class="${isCheated ? 'bg-rose-50/60' : ''}">
+                        <td class="px-3 py-3 font-bold text-slate-900">${att.studentName}</td>
+                        <td class="px-3 py-3"><span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-xs font-semibold">${att.studentCourse ? att.studentCourse + '-к • ' : ''}${att.studentGroup}</span></td>
+                        <td class="px-3 py-3 text-xs text-slate-600">${att.dateStr} ${att.startTime}<br><span class="text-slate-400">${att.timeSpentText}</span></td>
+                        <td class="px-3 py-3 font-bold">
+                            <span class="text-emerald-600">${att.correctCount}</span> /
+                            <span class="text-rose-600">${att.incorrectCount}</span> /
+                            <span class="text-amber-600">${att.unansweredCount}</span>
+                        </td>
+                        <td class="px-3 py-3 font-extrabold text-indigo-700">${att.scorePercentage}%</td>
+                        <td class="px-3 py-3"><span class="px-2.5 py-1 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700">${att.grade}</span></td>
+                        <td class="px-3 py-3">${statusBadge}</td>
+                        <td class="px-3 py-3 text-right whitespace-nowrap">
+                            <button onclick="viewAttemptDetail('${att.id}', 'teacherView')" class="px-3 py-1.5 rounded-lg text-xs font-semibold btn-gradient">
+                                Жауаптары
+                            </button>
+                            <button onclick="sendAttemptToTeacherEmail(db.attempts.find(x => x.id === '${att.id}'), true)" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-50 text-indigo-700 hover:bg-indigo-100 ml-1" title="Поштаға жіберу">
+                                <i class="bi bi-envelope-arrow-up"></i>
+                            </button>
+                            <button onclick="exportAttemptPDF('${att.id}')" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-rose-50 text-rose-600 hover:bg-rose-100 ml-1" title="PDF">
+                                <i class="bi bi-file-earmark-pdf"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function handleCreateTest(e) {
+            e.preventDefault();
+            const subj = document.getElementById('newTestSubject').value.trim();
+            const title = document.getElementById('newTestTitle').value.trim();
+            const qCount = parseInt(document.getElementById('newTestQCount').value, 10);
+            const dur = parseInt(document.getElementById('newTestDuration').value, 10);
+
+            const newTest = {
+                id: 'test_' + Date.now(),
+                subject: subj,
+                title: title,
+                questionsCount: qCount,
+                durationMinutes: dur,
+                isActive: true,
+                questions: JSON.parse(JSON.stringify(LECTURE_QUESTIONS_40))
+            };
+            db.tests.unshift(newTest);
+            selectedTeacherTestId = newTest.id;
+            saveDB(db);
+            document.getElementById('newTestTitle').value = '';
+            renderTeacherTestsAndQuestions();
+            showToast('Жаңа тест құрылды!', 'success');
+        }
+
+        function toggleTestActive(testId) {
+            const t = db.tests.find(function (item) { return item.id === testId; });
+            if (!t) return;
+            t.isActive = !t.isActive;
+            saveDB(db);
+            renderTeacherTestsAndQuestions();
+            showToast(t.isActive ? 'Тест белсендірілді' : 'Тест уақытша тоқтатылды', 'info');
+        }
+
+        function deleteTestById(testId) {
+            showConfirmModal('Тестті жою', 'Бұл тестті жоюға сенімдісіз бе?', function () {
+                db.tests = db.tests.filter(function (item) { return item.id !== testId; });
+                if (selectedTeacherTestId === testId) {
+                    selectedTeacherTestId = db.tests[0] ? db.tests[0].id : null;
+                }
+                saveDB(db);
+                renderTeacherTestsAndQuestions();
+                showToast('Тест жойылды', 'warning');
+            });
+        }
+
+        function selectTestForQuestions(testId) {
+            selectedTeacherTestId = testId;
+            renderTeacherTestsAndQuestions();
+        }
+
+        function handleAddQuestion(e) {
+            e.preventDefault();
+            const test = db.tests.find(function (t) { return t.id === selectedTeacherTestId; });
+            if (!test) return;
+
+            const lecture = parseInt(document.getElementById('qLectureInput').value, 10);
+            const text = document.getElementById('qTextInput').value.trim();
+            const opts = [
+                document.getElementById('qOpt0').value.trim(),
+                document.getElementById('qOpt1').value.trim(),
+                document.getElementById('qOpt2').value.trim(),
+                document.getElementById('qOpt3').value.trim(),
+                document.getElementById('qOpt4').value.trim()
+            ];
+            const correct = parseInt(document.getElementById('qCorrectSelect').value, 10);
+
+            test.questions.push({
+                id: Date.now(),
+                lecture: lecture,
+                text: text,
+                options: opts,
+                correct: correct
+            });
+            saveDB(db);
+
+            document.getElementById('qTextInput').value = '';
+            ['qOpt0', 'qOpt1', 'qOpt2', 'qOpt3', 'qOpt4'].forEach(function (id) { document.getElementById(id).value = ''; });
+            renderTeacherTestsAndQuestions();
+            showToast('Жаңа сұрақ қосылды!', 'success');
+        }
+
+        function deleteQuestionFromTest(qId) {
+            const test = db.tests.find(function (t) { return t.id === selectedTeacherTestId; });
+            if (!test) return;
+            test.questions = test.questions.filter(function (q) { return q.id !== qId; });
+            saveDB(db);
+            renderTeacherTestsAndQuestions();
+            showToast('Сұрақ өшірілді', 'info');
+        }
+
+        function renderTeacherTestsAndQuestions() {
+            const listEl = document.getElementById('teacherTestsList');
+            listEl.innerHTML = db.tests.map(function (t) {
+                const activeBadge = t.isActive
+                    ? '<span class="px-2 py-0.5 rounded text-[11px] font-bold bg-emerald-100 text-emerald-700">Белсенді</span>'
+                    : '<span class="px-2 py-0.5 rounded text-[11px] font-bold bg-slate-200 text-slate-600">Тоқтатылған</span>';
+                const isSel = t.id === selectedTeacherTestId;
+                return `
+                    <div class="p-4 rounded-xl border ${isSel ? 'border-indigo-500 bg-indigo-50/40' : 'border-slate-200 bg-white'} flex flex-wrap items-center justify-between gap-3">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="font-bold text-slate-900 text-sm">${t.title}</span>
+                                ${activeBadge}
+                            </div>
+                            <div class="text-xs text-slate-500 mt-1">
+                                Берілетін сұрақ: <strong>${t.questionsCount}</strong> • Банкте: <strong>${t.questions.length}</strong> • Уақыты: <strong>${t.durationMinutes} мин</strong>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <button onclick="selectTestForQuestions('${t.id}')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white">Сұрақтар</button>
+                            <button onclick="toggleTestActive('${t.id}')" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-amber-100 text-amber-800"><i class="bi bi-power"></i></button>
+                            <button onclick="deleteTestById('${t.id}')" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-rose-100 text-rose-700"><i class="bi bi-trash"></i></button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            const selTest = db.tests.find(function (t) { return t.id === selectedTeacherTestId; });
+            const qListEl = document.getElementById('questionBankList');
+            if (!selTest) {
+                document.getElementById('qManagerTitle').textContent = 'Сұрақтар банкі';
+                document.getElementById('qManagerSubtitle').textContent = 'Тест таңдалмаған';
+                qListEl.innerHTML = '';
+                return;
+            }
+
+            document.getElementById('qManagerTitle').textContent = selTest.title + ' — Сұрақтар банкі';
+            document.getElementById('qManagerSubtitle').textContent = 'Барлығы ' + selTest.questions.length + ' сұрақ (әр студентке кездейсоқ ' + selTest.questionsCount + ' сұрақ беріледі)';
+
+            const letters = ['A', 'B', 'C', 'D', 'E'];
+            qListEl.innerHTML = selTest.questions.map(function (q, idx) {
+                return `
+                    <div class="p-3.5 rounded-xl border border-slate-200 bg-white">
+                        <div class="flex items-start justify-between gap-2 mb-1.5">
+                            <span class="text-xs font-bold text-indigo-700">#${idx + 1} • ${q.lecture}-дәріс</span>
+                            <button onclick="deleteQuestionFromTest(${q.id})" class="text-rose-500 hover:text-rose-700 text-xs"><i class="bi bi-trash"></i></button>
+                        </div>
+                        <div class="text-sm font-bold text-slate-800 mb-2">${q.text}</div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-1 text-xs">
+                            ${q.options.map(function (opt, oIdx) {
+                                const isCor = oIdx === q.correct;
+                                return '<div class="' + (isCor ? 'text-emerald-700 font-bold' : 'text-slate-600') + '">' + letters[oIdx] + ') ' + opt + (isCor ? ' ✓' : '') + '</div>';
+                            }).join('')}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function handleRegisterStudent(e) {
+            e.preventDefault();
+            const fullName = document.getElementById('regStFullName').value.trim();
+            const course = document.getElementById('regStCourse').value.trim();
+            const group = document.getElementById('regStGroup').value.trim().toUpperCase();
+
+            db.users.push({
+                id: 'u_st_' + Date.now(),
+                username: 'st_' + Date.now(),
+                passwordHash: btoa('student12345'),
+                role: 'student',
+                fullName: fullName,
+                course: course,
+                group: group
+            });
+            saveDB(db);
+            document.getElementById('regStFullName').value = '';
+            document.getElementById('regStGroup').value = '';
+            renderTeacherStudents();
+            showToast('Студент ' + fullName + ' тіркелді!', 'success');
+        }
+
+        function deleteStudentUser(userId) {
+            showConfirmModal('Студентті өшіру', 'Студентті жүйеден өшіруге сенімдісіз бе?', function () {
+                db.users = db.users.filter(function (u) { return u.id !== userId; });
+                saveDB(db);
+                renderTeacherStudents();
+                showToast('Студент өшірілді', 'info');
+            });
+        }
+
+        function renderTeacherStudents() {
+            const students = db.users.filter(function (u) { return u.role === 'student'; });
+            const tbody = document.getElementById('teacherStudentsBody');
+            tbody.innerHTML = students.map(function (st) {
+                const att = db.attempts.find(function (a) { return a.studentId === st.id; });
+                const badge = att
+                    ? '<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700">Тапсырды (' + att.scorePercentage + '%)</span>'
+                    : '<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-600">Тапсырмаған</span>';
+
+                return `
+                    <tr>
+                        <td class="px-4 py-3 font-bold text-slate-900">${st.fullName}</td>
+                        <td class="px-4 py-3"><span class="px-2.5 py-1 rounded bg-sky-50 text-sky-800 text-xs font-bold">${st.course ? st.course + '-курс • ' : ''}${st.group}</span></td>
+                        <td class="px-4 py-3">${badge}</td>
+                        <td class="px-4 py-3 text-right">
+                            <button onclick="deleteStudentUser('${st.id}')" class="px-2.5 py-1 rounded-lg text-xs bg-rose-50 text-rose-600 hover:bg-rose-100"><i class="bi bi-trash"></i></button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // ==================== 5 ДИАГРАММА (CHART.JS) ====================
+        function destroyChartIfExists(key) {
+            if (chartInstances[key]) {
+                chartInstances[key].destroy();
+                chartInstances[key] = null;
+            }
+        }
+
+        function renderAllCharts() {
+            const attempts = db.attempts;
+
+            destroyChartIfExists('barStudents');
+            chartInstances.barStudents = new Chart(document.getElementById('chartBarStudents'), {
+                type: 'bar',
+                data: {
+                    labels: attempts.map(function (a) { return a.studentName + ' (' + a.studentGroup + ')'; }),
+                    datasets: [{
+                        label: 'Жинаған ұпай (%)',
+                        data: attempts.map(function (a) { return a.scorePercentage; }),
+                        backgroundColor: '#4f46e5',
+                        borderRadius: 8
+                    }]
+                },
+                options: { responsive: true, scales: { y: { beginAtZero: true, max: 100 } } }
+            });
+
+            const sumCorrect = attempts.reduce(function (s, a) { return s + a.correctCount; }, 0);
+            const sumIncorrect = attempts.reduce(function (s, a) { return s + a.incorrectCount; }, 0);
+            const sumUnanswered = attempts.reduce(function (s, a) { return s + a.unansweredCount; }, 0);
+
+            destroyChartIfExists('pieAnswers');
+            chartInstances.pieAnswers = new Chart(document.getElementById('chartPieAnswers'), {
+                type: 'pie',
+                data: {
+                    labels: ['Дұрыс жауап', 'Қате жауап', 'Жауапсыз'],
+                    datasets: [{
+                        data: [sumCorrect, sumIncorrect, sumUnanswered],
+                        backgroundColor: ['#10b981', '#ef4444', '#f59e0b']
+                    }]
+                },
+                options: { responsive: true }
+            });
+
+            const groupMap = {};
+            attempts.forEach(function (a) {
+                if (!groupMap[a.studentGroup]) groupMap[a.studentGroup] = [];
+                groupMap[a.studentGroup].push(a.scorePercentage);
+            });
+            const groupNames = Object.keys(groupMap);
+            const groupAvgs = groupNames.map(function (g) {
+                const arr = groupMap[g];
+                return Math.round((arr.reduce(function (x, y) { return x + y; }, 0) / arr.length) * 10) / 10;
+            });
+
+            destroyChartIfExists('barGroups');
+            chartInstances.barGroups = new Chart(document.getElementById('chartBarGroups'), {
+                type: 'bar',
+                data: {
+                    labels: groupNames,
+                    datasets: [{
+                        label: 'Топтың орташа ұпайы (%)',
+                        data: groupAvgs,
+                        backgroundColor: '#0ea5e9',
+                        borderRadius: 8
+                    }]
+                },
+                options: { responsive: true, scales: { y: { beginAtZero: true, max: 100 } } }
+            });
+
+            const totalAtt = attempts.length || 1;
+            const highCnt = attempts.filter(function (a) { return a.scorePercentage >= 75; }).length;
+            const midCnt = attempts.filter(function (a) { return a.scorePercentage >= 50 && a.scorePercentage < 75; }).length;
+            const lowCnt = attempts.filter(function (a) { return a.scorePercentage < 50; }).length;
+
+            destroyChartIfExists('doughnutPerf');
+            chartInstances.doughnutPerf = new Chart(document.getElementById('chartDoughnutPerf'), {
+                type: 'doughnut',
+                data: {
+                    labels: ['Жоғары (75–100%)', 'Орташа (50–74%)', 'Төмен (0–49%)'],
+                    datasets: [{
+                        data: [
+                            Math.round((highCnt / totalAtt) * 1000) / 10,
+                            Math.round((midCnt / totalAtt) * 1000) / 10,
+                            Math.round((lowCnt / totalAtt) * 1000) / 10
+                        ],
+                        backgroundColor: ['#7c3aed', '#38bdf8', '#f43f5e']
+                    }]
+                },
+                options: { responsive: true }
+            });
+
+            const sel = document.getElementById('individualChartSelect');
+            sel.innerHTML = attempts.map(function (a, idx) {
+                return '<option value="' + idx + '">' + a.studentName + ' (' + a.studentGroup + ') — ' + a.scorePercentage + '%</option>';
+            }).join('');
+            renderIndividualStudentChart();
+        }
+
+        function renderIndividualStudentChart() {
+            const idx = parseInt(document.getElementById('individualChartSelect').value || '0', 10);
+            const att = db.attempts[idx];
+            destroyChartIfExists('individual');
+            if (!att) return;
+
+            chartInstances.individual = new Chart(document.getElementById('chartIndividualStudent'), {
+                type: 'pie',
+                data: {
+                    labels: ['Дұрыс', 'Қате', 'Жауапсыз'],
+                    datasets: [{
+                        data: [att.correctCount, att.incorrectCount, att.unansweredCount],
+                        backgroundColor: ['#10b981', '#ef4444', '#f59e0b']
+                    }]
+                },
+                options: { responsive: true, maintainAspectRatio: false }
+            });
+        }
+
+        // ==================== ЭКСПОРТ (EXCEL / CSV / PDF) ====================
+        function exportResultsCSV() {
+            const rows = [['№', 'Студенттің аты-жөні', 'Курсы', 'Тобы', 'Күні', 'Уақыты', 'Дұрыс', 'Қате', 'Жауапсыз', 'Ұпай (%)', 'Баға', 'Мәртебе']];
+            db.attempts.forEach(function (a, i) {
+                rows.push([
+                    i + 1, a.studentName, a.studentCourse || '-', a.studentGroup, a.dateStr, a.timeSpentText,
+                    a.correctCount, a.incorrectCount, a.unansweredCount, a.scorePercentage, a.grade, a.status
+                ]);
+            });
+            const csvContent = '\uFEFF' + rows.map(function (r) {
+                return r.map(function (v) { return '"' + String(v).replace(/"/g, '""') + '"'; }).join(';');
+            }).join('\n');
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'pedagogical_test_results.csv';
+            link.click();
+            URL.revokeObjectURL(url);
+            showToast('CSV есебі жүктелді!', 'success');
+        }
+
+        function exportResultsExcel() {
+            if (typeof XLSX === 'undefined') {
+                exportResultsCSV();
+                return;
+            }
+            const wb = XLSX.utils.book_new();
+
+            const summaryData = db.attempts.map(function (a, i) {
+                return {
+                    '№': i + 1,
+                    'Студенттің аты-жөні': a.studentName,
+                    'Курсы': a.studentCourse || '-',
+                    'Тобы': a.studentGroup,
+                    'Тест атауы': a.testTitle,
+                    'Күні': a.dateStr,
+                    'Жұмсалған уақыт': a.timeSpentText,
+                    'Жалпы сұрақ': a.totalQuestions,
+                    'Дұрыс': a.correctCount,
+                    'Қате': a.incorrectCount,
+                    'Жауапсыз': a.unansweredCount,
+                    'Ұпай (%)': a.scorePercentage,
+                    'Бағасы': a.grade,
+                    'Мәртебесі': a.status === 'terminated_cheating' ? 'Ереже бұзылды' : 'Аяқталды',
+                    'Бұзушылық себебі': a.terminationReason || 'Жоқ'
+                };
+            });
+            const ws1 = XLSX.utils.json_to_sheet(summaryData);
+            XLSX.utils.book_append_sheet(wb, ws1, 'Жалпы нәтижелер');
+
+            const detailRows = [];
+            db.attempts.forEach(function (a) {
+                a.answersDetail.forEach(function (d) {
+                    detailRows.push({
+                        'Студенттің аты-жөні': a.studentName,
+                        'Тобы': a.studentGroup,
+                        '№': d.order,
+                        'Сұрақ': d.questionText,
+                        'Студенттің жауабы': d.studentAnswer || 'Жауап берілмеген',
+                        'Дұрыс жауап': d.correctAnswer,
+                        'Уақыты (сек)': d.timeSpent,
+                        'Нәтиже': d.result === 'correct' ? 'Дұрыс' : (d.result === 'incorrect' ? 'Қате' : 'Жауапсыз')
+                    });
+                });
+            });
+            const ws2 = XLSX.utils.json_to_sheet(detailRows);
+            XLSX.utils.book_append_sheet(wb, ws2, 'Сұрақтар талдауы');
+
+            XLSX.writeFile(wb, 'pedagogical_test_report.xlsx');
+            showToast('Excel (XLSX) есебі жүктелді!', 'success');
+        }
+
+        function exportAttemptPDF(attemptId) {
+            const att = db.attempts.find(function (a) { return a.id === attemptId; });
+            if (!att || !window.jspdf || !window.jspdf.jsPDF) {
+                showToast('PDF экспорты дайындалуда...', 'info');
+                return;
+            }
+            const jsPDF = window.jspdf.jsPDF;
+            const doc = new jsPDF();
+
+            doc.setFontSize(14);
+            doc.text('Student Test Report — Pedagogical Research & Innovations', 14, 18);
+
+            doc.setFontSize(10);
+            doc.text('Student: ' + att.studentName + ' | Course: ' + (att.studentCourse || '-') + ' | Group: ' + att.studentGroup, 14, 28);
+            doc.text('Test: ' + att.testTitle, 14, 34);
+            doc.text('Date: ' + att.dateStr + ' (' + att.startTime + ' - ' + att.endTime + ') | Time: ' + att.timeSpentText, 14, 40);
+            doc.text('Score: ' + att.scorePercentage + '% | Grade: ' + att.grade + ' | Status: ' + att.status, 14, 46);
+
+            if (att.terminationReason) {
+                doc.setTextColor(200, 30, 30);
+                doc.text('Reason: ' + att.terminationReason, 14, 53, { maxWidth: 180 });
+                doc.setTextColor(0, 0, 0);
+            }
+
+            const startY = att.terminationReason ? 62 : 54;
+            const tableBody = att.answersDetail.map(function (d) {
+                return [
+                    String(d.order),
+                    d.questionText.slice(0, 55),
+                    (d.studentAnswer || 'Unanswered').slice(0, 35),
+                    d.correctAnswer.slice(0, 35),
+                    d.result.toUpperCase()
+                ];
+            });
+
+            doc.autoTable({
+                startY: startY,
+                head: [['#', 'Question', 'Student Answer', 'Correct Answer', 'Result']],
+                body: tableBody,
+                styles: { fontSize: 8 }
+            });
+
+            doc.save('student_report_' + att.id + '.pdf');
+            showToast('PDF есебі жүктелді!', 'success');
+        }
+
+        switchLoginRole('student');
+    </script>
+</body>
+</html>
